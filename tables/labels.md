@@ -10,7 +10,7 @@ Every name the specs give an address, id or offset, in alphabetical order. CPU a
 | `ARGEXTENSION` | `$5E` | CPU |
 | `ARGSIGN` | `$76` | CPU |
 | `ARYTAB` | `$37` | CPU |
-| `AUDIO` | `$12000-$1204F` | MIA RAM |
+| `AUDIO` | `$12000-$1205F` | MIA RAM |
 | `BAS_CHKCOM` | `$0436` | CPU |
 | `BAS_ERROR` | `$0448` | CPU |
 | `BAS_FRMEVL` | `$043C` | CPU |
@@ -168,12 +168,12 @@ Every name the specs give an address, id or offset, in alphabetical order. CPU a
 | `KERN_WARMSTART` | `$0403` | CPU |
 | `KERN_WOZMON` | `$0424` | CPU |
 | `KEYBOARD_BITMAP` | `$11000-$1101F` | MIA RAM |
-| `KIDX_MEMORY_DST` | `$F5` | Index id |
-| `KIDX_MEMORY_SRC` | `$F4` | Index id |
-| `KIDX_SCROLL_ATTR_DST` | `$F3` | Index id |
-| `KIDX_SCROLL_ATTR_SRC` | `$F2` | Index id |
-| `KIDX_SCROLL_NT_DST` | `$F1` | Index id |
-| `KIDX_SCROLL_NT_SRC` | `$F0` | Index id |
+| `KIDX_MEMORY_DST` | `$F6` | Index id |
+| `KIDX_MEMORY_SRC` | `$F5` | Index id |
+| `KIDX_SCROLL_ATTR_DST` | `$F4` | Index id |
+| `KIDX_SCROLL_ATTR_SRC` | `$F3` | Index id |
+| `KIDX_SCROLL_NT_DST` | `$F2` | Index id |
+| `KIDX_SCROLL_NT_SRC` | `$F1` | Index id |
 | `KJIFFY` | `$F7` | CPU |
 | `KLOAD_BANK` | `$F9` | CPU |
 | `KLOAD_CHUNKLEN` | `$FA` | CPU |
@@ -193,6 +193,11 @@ Every name the specs give an address, id or offset, in alphabetical order. CPU a
 | `LOWTR` | `$67` | CPU |
 | `LOWTRX` | `$67` | CPU |
 | `MEMSIZ` | `$3F` | CPU |
+| `MIA_AUDIO_FILTER_CUTOFF_H` | `$12051` | MIA RAM |
+| `MIA_AUDIO_FILTER_CUTOFF_L` | `$12050` | MIA RAM |
+| `MIA_AUDIO_FILTER_MODE` | `$12053` | MIA RAM |
+| `MIA_AUDIO_FILTER_RESONANCE` | `$12052` | MIA RAM |
+| `MIA_AUDIO_FILTER_ROUTE` | `$12054` | MIA RAM |
 | `MIA_AUDIO_HEADER_CHANNELS` | `$12003` | MIA RAM |
 | `MIA_AUDIO_HEADER_FLAGS` | `$12006` | MIA RAM |
 | `MIA_AUDIO_HEADER_RATE_H` | `$12005` | MIA RAM |
@@ -201,6 +206,7 @@ Every name the specs give an address, id or offset, in alphabetical order. CPU a
 | `MIA_AUDIO_HEADER_VERSION` | `$12000` | MIA RAM |
 | `MIA_AUDIO_HEADER_VOLUME` | `$12001` | MIA RAM |
 | `MIA_AUDIO_INDEX_ALL` | `$E6` | Index id |
+| `MIA_AUDIO_INDEX_FILTER` | `$F0` | Index id |
 | `MIA_AUDIO_INDEX_HEADER` | `$EB` | Index id |
 | `MIA_AUDIO_INDEX_SEQ_VOICE0` | `$EC` | Index id |
 | `MIA_AUDIO_INDEX_SEQ_VOICE1` | `$ED` | Index id |

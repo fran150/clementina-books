@@ -196,7 +196,7 @@ See also: [INT](i.md#int), [TICKS](t.md#ticks).
 
 ## RUN
 
-**Statement** · `RUN [line]` · `RUN path`
+**Statement** · `RUN [line] | RUN path`
 
 Starts a program. `RUN` first clears all variables, arrays and strings, sets
 the `DATA` position back to the start and forgets open `FOR` loops and
@@ -236,6 +236,7 @@ still there when the new program starts. That makes a short loader program
 possible: it sets up memory, loads the code and the graphics, and ends by
 running the game.
 
+<!-- example: skip -->
 ```basic
 10 POKE $3F,$00:POKE $40,$B0:CLEAR
 20 BLOAD "ROUTINES.PRG"

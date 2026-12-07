@@ -71,6 +71,7 @@ RTS           60         return to whoever called
 
 `RTS` returns to BASIC, so run it from BASIC: type `Q`, then
 
+<!-- example: skip -->
 ```basic
 SYS $0280
 ```

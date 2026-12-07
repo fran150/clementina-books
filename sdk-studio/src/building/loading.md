@@ -44,6 +44,7 @@ build/sd/
 the emulator's `--sd` at `build/sd`, or copy the folder's contents to a real
 card. Then type:
 
+<!-- example: skip -->
 ```basic
 RUN "BOOT.BAS"
 ```
@@ -85,6 +86,7 @@ can use all eight.
 
 For a BASIC program on its own, with a palette and a tileset, `boot.cbas` is:
 
+<!-- example: skip -->
 ```basic
 10 MIALOAD "asset-palette.bin",$00100
 20 MIALOAD "asset-chr-2.bin",$03200
@@ -100,6 +102,7 @@ itself, with BASIC's statements
 
 For assembly on its own the bootstrap ends with `BRUN`:
 
+<!-- example: skip -->
 ```basic
 10 MIALOAD "asset-palette.bin",$00100
 20 MIALOAD "asset-chr-2.bin",$03200
@@ -115,6 +118,7 @@ A project with both parts loads the assembly first, without running it, and
 then the BASIC program, which calls it with `SYS`. With `memoryTop` set to
 `$A000` and the routines linked there:
 
+<!-- example: skip -->
 ```basic
 10 REM MOVE BASIC MEMORY TOP
 20 POKE $3F,$00:POKE $40,$A0:CLEAR
@@ -181,6 +185,7 @@ several banks ([`build.assembly.banks`](assembly.md#code-in-several-banks))
 makes one PRG per bank, and the bootstrap loads each into its bank before
 the main image:
 
+<!-- example: skip -->
 ```basic
 10 REM MOVE BASIC MEMORY TOP
 20 POKE $3F,$00:POKE $40,$70:CLEAR

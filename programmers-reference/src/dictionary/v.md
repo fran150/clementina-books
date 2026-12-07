@@ -32,11 +32,11 @@ had it kept playing, so the voice stays in time with the others.
 | *voice* | 0-3 | The voice. |
 
 ```basic
-10 SNDON: WAVE 1,3: ADSR 1,0,6,10,6
+10 SNDON: WAVE 1,16: ADSR 1,0,6,10,6
 20 TRACK 1,"T120 L4 O2 C G | C G C G": BAND 1
 30 DELAY 1000: VTAKE 1
-40 WAVE 1,4: ADSR 1,0,2,0,3: NOTE 1,24: DELAY 300
-50 VGIVE 1: WAVE 1,3: ADSR 1,0,6,10,6
+40 WAVE 1,128: ADSR 1,0,2,0,3: NOTE 1,0: DELAY 300
+50 VGIVE 1: WAVE 1,16: ADSR 1,0,6,10,6
 60 DELAY 2000
 ```
 
@@ -90,7 +90,7 @@ with the others.
 A master volume of 16 or more gives `?ILLEGAL QUANTITY ERROR`.
 
 ```basic
-10 SNDON: WAVE 0,3: ADSR 0,0,0,15,8: NOTE 0,48
+10 SNDON: WAVE 0,16: ADSR 0,0,0,15,8: NOTE 0,48
 20 FOR V=15 TO 0 STEP -1: VOL V: DELAY 100: NEXT
 30 GATE 0,0: VOL 15
 ```
@@ -113,7 +113,7 @@ changes it. `VGIVE` gives the voice back to its track.
 | *voice* | 0-3 | The voice. |
 
 ```basic
-10 SNDON: WAVE 0,1: ADSR 0,0,8,12,7
+10 SNDON: WAVE 0,64: ADSR 0,0,8,12,7
 20 TRACK 0,"T120 L8 O4 | C D E F G A B > C <": BAND 1
 30 DELAY 1000: VTAKE 0
 40 NOTE 0,72: DELAY 200: GATE 0,0: DELAY 200

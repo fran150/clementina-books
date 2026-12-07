@@ -24,7 +24,7 @@ and CPU addresses are different things: `PEEK($0400)` reads the 6502's memory,
 | --- | --- |
 | `$00000-$10D4F` | Video: control, palettes, CHR banks, background tables, the text screen, sprites. |
 | `$11000-$1107F` | Input: keys, mouse, gamepads, the clock snapshot. |
-| `$12000-$1204F` | Sound: the four voices and the sound controls. |
+| `$12000-$1205F` | Sound: the four voices, the filter and the sound controls. |
 | `$13000-$13BFF` | The SD card's control block and buffers. |
 | `$14000-$3FFFF` | Free for programs: 180 KiB. |
 

@@ -6,7 +6,8 @@
 
 Releases a voice's note (0), so that it fades over its release time, or holds
 it on again (any other value) without a new attack. `NOTE` is what starts a
-note from its attack.
+note from its attack. Sync and ring modulation set with `MPOKE` stay on
+([Sound](../basic/sound.md#the-sids-sound)).
 
 | Argument | Range | Meaning |
 | --- | --- | --- |
@@ -14,7 +15,7 @@ note from its attack.
 | *enabled* | 0-255 | 0 releases the note; any other value holds it on. |
 
 ```basic
-10 SNDON: WAVE 3,4: FREQ 3,800: ADSR 3,0,2,0,3
+10 SNDON: WAVE 3,128: FREQ 3,50: ADSR 3,0,2,0,3
 20 GATE 3,1: DELAY 30: GATE 3,0
 ```
 

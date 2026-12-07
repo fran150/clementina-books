@@ -74,7 +74,7 @@ anyone reading the map, because they decide what MIA state the system uses:
   and no palette; MIA's firmware does that when video starts.
 - **The console** writes each character through MIA index `$B8` (the
   overlay's characters) and `$B9` (their attributes), and scrolls the screen
-  with a MIA copy through the kernel's own indexes `$F0-$F3`.
+  with a MIA copy through the kernel's own indexes `$F1-$F4`.
 - **The interrupt handler** is `KERN_IRQ` ([the jump
   table](jump-table.md#taking-over-the-irq)). The NMI handler is a bare `RTI`.
 

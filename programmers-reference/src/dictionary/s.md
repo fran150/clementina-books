@@ -146,7 +146,7 @@ Stops the sound generator. The voices keep their settings, so `SNDON`
 starts them again as they were.
 
 ```basic
-10 SNDON: WAVE 0,2: ADSR 0,0,8,12,6
+10 SNDON: WAVE 0,32: ADSR 0,0,8,12,6
 20 NOTE 0,48: DELAY 500
 30 SNDOFF: DELAY 500
 40 SNDON: DELAY 500: GATE 0,0
@@ -164,7 +164,7 @@ Starts the sound generator. Sound is stopped at power-on. Set the voices up
 with `WAVE`, `ADSR` and the rest, then use `SNDON` once.
 
 ```basic
-10 SNDON: WAVE 0,1: ADSR 0,0,8,12,6
+10 SNDON: WAVE 0,64: ADSR 0,0,8,12,6
 20 NOTE 0,57: DELAY 250: GATE 0,0
 ```
 

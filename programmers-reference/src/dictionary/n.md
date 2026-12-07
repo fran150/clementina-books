@@ -95,7 +95,8 @@ middle C, and 57 is the A above it, 440 Hz.
 `NOTE` always starts a new note: the envelope starts again from its attack and
 the waveform from its start, even if the voice was already sounding. The
 note sounds until `GATE voice,0` releases it. To change the pitch of a
-sounding note without a new attack, use `FREQ`.
+sounding note without a new attack, use `FREQ`. Sync and ring modulation set
+with `MPOKE` stay on ([Sound](../basic/sound.md#the-sids-sound)).
 
 | Argument | Range | Meaning |
 | --- | --- | --- |
@@ -103,7 +104,7 @@ sounding note without a new attack, use `FREQ`.
 | *note* | 0-95 | The semitone, from C0 to B7. |
 
 ```basic
-10 SNDON: WAVE 0,3: ADSR 0,0,8,10,6
+10 SNDON: WAVE 0,16: ADSR 0,0,8,10,6
 20 FOR N=48 TO 60: NOTE 0,N: DELAY 150: NEXT
 30 GATE 0,0
 ```

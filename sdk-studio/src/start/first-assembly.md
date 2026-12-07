@@ -100,6 +100,7 @@ Built the SD card in build/sd. Start it with RUN "BOOT.BAS".
 This card has no `GAME.BAS`. Its loader, shown in `build/boot.cbas`, ends with
 `BRUN`:
 
+<!-- example: skip -->
 ```basic
 10 MIALOAD "asset-palette.bin",$00100
 20 BANK 0:BRUN "CODE.PRG"
@@ -120,6 +121,7 @@ clementina-video-client
 
 Then start it:
 
+<!-- example: skip -->
 ```basic
 RUN "BOOT.BAS"
 ```

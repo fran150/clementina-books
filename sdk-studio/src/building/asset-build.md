@@ -107,7 +107,7 @@ Each `include` entry puts one asset on the card:
 
 | Field | Meaning |
 | --- | --- |
-| `kind` | `paletteConfig`, `tileset`, `background`, `overlay`, `sprites`, `song` or `sound`. |
+| `kind` | `paletteConfig`, `tileset`, `background`, `overlay`, `sprites`, `song`, `sound` or `data`. |
 | `id` | The asset's id. For `sprites`, the id of a **tileset**: see below. |
 | `slot` | Its default slot. |
 | `file` | Optional: the file's name on the card. |
@@ -122,9 +122,12 @@ Palettes and instruments are never included on their own: a palette reaches
 the card inside a palette config, an instrument inside the songs that use
 it.
 
+A **data** asset's file is its bytes as they are; `Load` puts them in the
+slot, and the game reads them there.
+
 **File names** come from the asset's name, as 8.3 names: `Level1` becomes
 `LEVEL1.BG`. The extensions are `.PAL`, `.CHR`, `.BG`, `.OVL`, `.SPR`,
-`.SNG` and `.SFX`. When two names would clash, the build numbers them
+`.SNG`, `.SFX` and `.BIN`. When two names would clash, the build numbers them
 (`LEVEL01.BG`). `file` overrides the name; MIA's file system takes long
 names too. Names must be unique ignoring case.
 

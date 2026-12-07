@@ -232,10 +232,14 @@ Space plays and pauses, the arrows step frames. The preview is the native
 
 A library of sound effects on the left. The frames run across five lanes:
 pitch (on a log scale that snaps to semitones while Snap is on), volume,
-pulse width (dimmed on frames that aren't pulse waves), waveform and gate.
+pulse width (dimmed on frames without a pulse wave), waveform and gate. The
+waveform lane has a row for each waveform: sine, triangle, sawtooth, pulse
+and noise.
 
 The pencil (B) draws values. The line tool (L) makes an even ramp, such as a
-pitch sweep or fade. The eraser (E) writes 0. Select (S) picks frames to
+pitch sweep or fade. The eraser (E) writes 0. In the waveform lane, drawing
+on a row adds that waveform to the frame's others, which combine, and
+erasing it takes just that one out. Select (S) picks frames to
 copy, cut, paste, duplicate or delete.
 
 The right rail can reverse frames (Shift+H), invert pitch (Shift+V), or
@@ -264,10 +268,25 @@ L makes notes legato. Click an instrument to assign it to selected notes.
 The ruler sets where playing and pasting start. Right-click it to play from
 that position or set the loop.
 
-The **Song** panel holds the tempo, steps per beat, meter, length, loop and
-pan for each voice. It also shows how much MIA RAM each voice's track uses.
-The **Instrument** panel holds the waveform, pulse width, volume and
-envelope. Click the piano roll's keyboard to hear it.
+The **Song** panel holds the tempo, steps per beat, meter, length, loop, the
+filter (cutoff in Hz, resonance and low-, band- and high-pass) and pan for
+each voice. It also shows how much MIA RAM each voice's track uses.
+The **Instrument** panel holds the waveform (a checkbox for each; check
+several to combine them), pulse width, volume, **Sync**, **Ring** and
+**Filter**, the start frames and the envelope.
+
+- **Sync** and **Ring** take the previous voice's oscillator (voice 3 for
+  voice 0): sync gives a hard, hollow tone at that voice's pitch, and ring
+  modulation turns a triangle metallic.
+- **Filter** sends the voice through the song's filter.
+- **Start frames**, up to 8, play at the start of each note for 1/60 s each
+  before the instrument's own waveform: each has a waveform and a pitch, in
+  semitones from the note or, with **Fixed**, a note of its own. A new
+  project's Kick is a click of noise and then a triangle falling to the note;
+  its Snare a triangle knock and then noise.
+
+Click the piano roll's keyboard to hear the instrument, its start frames and
+the song's filter included.
 
 Space plays and stops when tapped, and pans while held.
 

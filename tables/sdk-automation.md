@@ -3,7 +3,7 @@
 ### Emulator automation methods
 
 Transport: HTTP POST to `/v1` on `127.0.0.1`; the port is chosen at start (`--port 0` picks a free one).
-Every request carries `version` and `method`; optional fields are `count`, `address`, `bank`, `data`, `usagePage`, `usageId`, `down`, `player`; unknown fields are rejected.
+Every request carries `version` and `method`; optional fields are `count`, `address`, `bank`, `data`, `usagePage`, `usageId`, `down`, `player`, `watch`, `values`, `mhz`; unknown fields are rejected.
 
 | Method | Parameters | Result | Behavior |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Every request carries `version` and `method`; optional fields are `count`, `addr
 | `setGamepadState` | `player`, `data` | state | replace one 10-byte gamepad record in slot 0..3 through existing MIA transition handling; dpad bit 7 controls connection; no implicit stepping |
 | `clearGamepad` | `player` | state | release and disconnect gamepad slot 0..3 through existing MIA transition handling; no implicit stepping |
 | `video` |  | 68944 numeric bytes of coherent MIA video state; not encoded pixels |  |
-| `audio` |  | 80 numeric bytes of MIA audio registers $12000-$1204F, with live sequencer note index and running/taken status at voice offsets 9-11; read-only snapshot |  |
+| `audio` |  | 96 numeric bytes of MIA audio registers $12000-$1205F (header, voices, filter), with live sequencer note index and running/taken status at voice offsets 9-11; read-only snapshot. An emulator older than audio layout 3 returns 80 bytes ($12000-$1204F) |  |
 | `run` |  | execution state | start unthrottled background execution; stop before an opcode at a breakpoint; does not clear MIA pause |
 | `pause` |  | execution state | synchronously stop background execution at a complete cycle boundary |
 | `resume` |  | execution state | clear MIA pause through host resume path, start execution, skip a just-hit breakpoint once |
@@ -32,6 +32,10 @@ Every request carries `version` and `method`; optional fields are `count`, `addr
 | `bankBreakpoints` |  | {address,bank} array |  |
 | `clearBankBreakpoints` |  | empty array |  |
 | `stackTrace` |  | callers in innermost-first order with pc, bank, and kind (call or interrupt), plus unknownCaller boolean | stop before inspecting; only executed JSR and interrupt entries with verified pushed PC words appear; return frames are removed by matching RTS/RTI; preserved stack bytes are rechecked; unknownCaller remains true because execution before tracing cannot be established |
+| `setBreakpointFilter` | `address`, `watch`, `values` | state | the logical breakpoint at address stops the runner only while the little-endian word at CPU address watch (0..65534) is one of values (1..1024 words); replaces an earlier filter for address; manual steps are unaffected |
+| `clearBreakpointFilter` | `address` | state | removes the filter; the breakpoint itself stays |
+| `speed` |  | {realtime, targetMHz, unthrottled, measuredMHz} | realtime is false for clementina-automation, which is always unthrottled; measuredMHz is 0 while stopped |
+| `setSpeed` | `mhz` | {realtime, targetMHz, unthrottled, measuredMHz} | real-time emulator only (clementina-emulator --headless --control); mhz 0..100, where 0 runs unthrottled; MIA PHI2 follows the target between 1 Hz and 8 MHz |
 
 Limits:
 

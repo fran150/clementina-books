@@ -13,7 +13,7 @@
 | `READ` | statement | `READ variable[,variable...]` | Assigns the next DATA items, in program order, to the listed variables. |
 | `LET` | statement | `[LET] variable=expression` | Assigns an expression to a variable; the word LET is optional. Assigning TI sets the 60 Hz clock. |
 | `GOTO` | statement | `GOTO line` | Jumps to the given line number. |
-| `RUN` | statement | `RUN [line]`, `RUN path` | Clears variables, arrays, strings, the DATA pointer and the FOR/GOSUB stack, then runs the program from its start or from the given line. With a path, first loads that program from the SD card, keeping the memory top; works inside a program too. |
+| `RUN` | statement | `RUN [line] \| RUN path` | Clears variables, the DATA pointer and the FOR/GOSUB stack, then runs the program from its start or a line; with a path, first loads it from the SD card. |
 | `IF` | statement | `IF condition THEN line\|statement \| IF condition GOTO line` | Tests a condition: when true it jumps to a line or runs the rest of the line, otherwise it continues with the next line. |
 | `RESTORE` | statement | `RESTORE` | Resets the DATA pointer so the next READ starts at the first DATA item; it takes no line number (RESTORE 10 is a SYNTAX ERROR). |
 | `GOSUB` | statement | `GOSUB line` | Calls the subroutine at the given line; RETURN resumes after the GOSUB. Nesting too deep gives OUT OF MEMORY. |
@@ -86,7 +86,7 @@
 | `SNDOFF` | statement | `SNDOFF` | Stops the sound generator; voice registers are kept. |
 | `SNDCLR` | statement | `SNDCLR` | Stops the sound generator, clears every voice and restores the audio defaults. |
 | `VOL` | statement | `VOL level \| voice,level` | Sets the master volume (0-15), or with a voice number sets that voice's volume trim (0-255, 255 = unity). |
-| `WAVE` | statement | `WAVE voice,waveform` | Selects a voice's waveform: 0 sine, 1 pulse, 2 saw, 3 triangle or 4 noise. |
+| `WAVE` | statement | `WAVE voice,waveform` | Selects a voice's waveforms: 8 sine, 16 triangle, 32 saw, 64 pulse, 128 noise, added together to combine. |
 | `NOTE` | statement | `NOTE voice,note` | Plays a semitone (0-95) on a voice, starting a new note with its envelope and waveform restarted. |
 | `FREQ` | statement | `FREQ voice,hz` | Sets a voice's pitch in whole hertz (0-4095) without restarting the note. |
 | `GATE` | statement | `GATE voice,enabled` | Gates a voice's note on without retriggering (non-zero) or releases it so it fades out (0). |
@@ -126,6 +126,7 @@
 | `BPUT#` | statement | `BPUT# handle,value` | Writes one byte (0-255) to an open file. |
 | `BANK` | statement | `BANK bank` | Picks the bank that BLOAD, BRUN, BSAVE, PEEK, POKE and SYS use at $8000-$BFFF; each maps it only while it works there, then maps bank 0 back. |
 | `BRUN` | statement | `BRUN path[,run]` | Loads a PRG file at its header address and jumps to it, with the BANK bank mapped; it never returns to BASIC. |
+| `FILTER` | statement | `FILTER cutoff,resonance,mode,voices` | Sets the sound filter: its cutoff, resonance and mode, and which voices go through it. |
 | `NTREAD` | statement | `NTREAD table,cell,count` | Copies count tile bytes from the current DATA position into a background nametable, starting at cell. |
 | `NTLOAD` | statement | `NTLOAD path,table[,cell]` | Loads a whole file into a background table's nametable, starting at cell. |
 | `NTSAVE` | statement | `NTSAVE path,table[,cell[,count]]` | Saves count bytes of a background table's nametable, or the rest of the table, starting at cell, to a file. |

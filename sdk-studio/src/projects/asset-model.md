@@ -173,8 +173,9 @@ The game sets it when it draws.
 ## Instruments, songs and sound effects
 
 MIA's sound is four *voices*, each a small synthesizer: a frequency, a
-waveform (sine, pulse, sawtooth, triangle or noise), a pulse width, an
-attack-decay-sustain-release envelope, a volume and a pan. A voice is driven
+waveform (sine, triangle, sawtooth, pulse or noise, which combine), a pulse
+width, an attack-decay-sustain-release envelope, a
+volume and a pan. A voice is driven
 in one of two ways, and the two kinds of sound asset match them:
 
 - **MIA's background sequencer** plays a *track* of notes from MIA RAM on
@@ -187,16 +188,27 @@ in one of two ways, and the two kinds of sound asset match them:
 
 | Field | Range | Meaning |
 | --- | --- | --- |
-| `wave` | 0-4 | Sine, pulse, sawtooth, triangle, noise. |
-| `pulse` | 0-255 | The pulse wave's duty; 128 is a square wave. |
+| `wave` | 0-248 | Sine (8, `$08`), triangle (16, `$10`), sawtooth (32, `$20`), pulse (64, `$40`) and noise (128, `$80`), added together to combine them; 0 is silent. |
+| `pulse` | 0-255 | Where the pulse wave goes high in its cycle; 128 is a square wave. |
 | `attack`, `decay`, `release` | 0-15 | Envelope rates, from 2 ms to 24 s. |
 | `sustain` | 0-15 | The level the note holds after its decay. |
 | `volume` | 0-255 | The voice's volume after the envelope. |
+| `sync`, `ring` | true or absent | Hard sync and ring modulation from the previous voice (voice 3 for voice 0). |
+| `filter` | true or absent | The voice goes through the song's filter. |
+| `frames` | up to 8 | Played at the start of each note, 1/60 s each, before `wave`: a `wave` and a `pitch`, in semitones from the note (-95 to 95) or, with `"fixed": true`, a note of its own (0-95). |
+
+The waveforms, which are the SID's plus a sine, sync, ring modulation and the
+filter are described in
+[Sound](../../../programmers-reference/src/mia/sound.md#the-sids-sound) in the
+Programmer's Reference.
 
 **A song** has four voices of notes arranged on a grid of steps. Its tempo
 (`bpm`) ranges from 20 to 400. You choose 1, 2, 3, 4, 6 or 8 steps per beat,
 a length of up to 4,096 steps, and optionally a `loopStart` step. Beats per
-bar arrange the editor's grid.
+bar arrange the editor's grid. An optional `filter` holds the `cutoff` in Hz
+(0-20,000), the `resonance` (0-255) and the `mode` (1 low-pass, 2 band-pass,
+4 high-pass, added together); the song sets it when it starts if any of its
+instruments go through the filter, low-pass at 2,000 Hz when it has none.
 
 Each voice has its own pan (-64 left to 63 right) and notes. A note names an
 instrument and has a start step, length and pitch (0-95, from C0 to B7).
@@ -204,8 +216,10 @@ Notes on one voice cannot overlap. A `legato` note changes pitch without a
 new attack. A voice with no notes stays free for sound effects.
 
 The build compiles one sequencer track per voice. It turns the tempo into
-sample counts, instrument changes into `SET_*` instructions, notes into
-`NOTE` or `TIE` instructions, and the loop into a `JUMP`. The voices stay
+sample counts, instrument changes into `SET_*` instructions (`SET_MOD` for
+sync, ring and the filter), notes into `NOTE` or `TIE` instructions (a start
+frame is 1/60 s of one), the song's filter into a `SET_FILTER` and the loop
+into a `JUMP`. The voices stay
 together through each pass of the loop.
 
 **A sound effect** describes one voice over 1 to 600 frames, at 60 frames
@@ -216,6 +230,14 @@ starts the envelope's release.
 Frequencies use Hz × 16, so `freq` 4000 means 250 Hz. The build stores only
 registers that change from one frame to the next. The library's `TickSound`
 writes one frame per call.
+
+## Data
+
+**A data asset** holds bytes the game uses as they are: level files, tables,
+text. Its `bytes` are the bytes in base64, 1 to 507,904 of them. The build
+writes them to the card unchanged, and `Load` puts them in their slot.
+Studio's Builder adds one from a file with **Import data…**, and shows,
+replaces, renames and deletes it.
 
 ## Placing assets on the machine
 

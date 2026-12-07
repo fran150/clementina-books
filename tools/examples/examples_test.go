@@ -10,6 +10,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/fran150/clementina-6502/pkg/common"
 )
 
 type bookExample struct {
@@ -66,6 +68,18 @@ func attrRows(vr videoReader) []string {
 	return rows
 }
 
+// typeBookLine types a line and Return like typeLine, a few keys at a time:
+// MIA's input queue holds 64 keys, so a long line typed at once loses its
+// first ones.
+func typeBookLine(computer *ClementinaComputer, step *common.StepContext, line string) {
+	for len(line) > 16 {
+		injectKeys(computer, []byte(line[:16])...)
+		editorTickN(computer, step, 100_000)
+		line = line[16:]
+	}
+	typeLine(computer, step, line)
+}
+
 func TestBookExamples(t *testing.T) {
 	in := os.Getenv("BOOK_EXAMPLES")
 	if in == "" {
@@ -95,7 +109,7 @@ func TestBookExamples(t *testing.T) {
 			computer.chips.mia.(hidHolder).DebugSetHidUsage(0x07, code, true)
 		}
 		for _, line := range ex.Lines {
-			typeLine(computer, step, line)
+			typeBookLine(computer, step, line)
 			editorTickN(computer, step, 1_500_000)
 		}
 		if ex.Keys != "" {
@@ -107,7 +121,7 @@ func TestBookExamples(t *testing.T) {
 		}
 		editorTickN(computer, step, cycles)
 		for _, line := range ex.After {
-			typeLine(computer, step, line)
+			typeBookLine(computer, step, line)
 			editorTickN(computer, step, 1_500_000)
 		}
 		files := map[string][]byte{}

@@ -94,7 +94,7 @@ Zero page (`$0000-$00FF`):
 | `$39` | 2 | `STREND` | basic | End of arrays plus one, the bottom of free memory. |
 | `$3B` | 2 | `FRETOP` | basic | Bottom of string storage, which grows down from MEMSIZ. |
 | `$3D` | 2 | `FRESPC` | basic | Pointer to the string most recently allocated. |
-| `$3F` | 2 | `MEMSIZ` | basic | Top of BASIC memory plus one ($C000 at cold start). Lower it with POKE 63/64 and CLEAR to reserve RAM. |
+| `$3F` | 2 | `MEMSIZ` | basic | Top of BASIC memory plus one ($C000 at cold start). Lower it with POKE $3F/$40 and CLEAR to reserve RAM. |
 | `$41` | 2 | `CURLIN` | basic | Line number being run; high byte $FF in direct mode. |
 | `$43` | 2 | `OLDLIN` | basic | Line number where the program stopped, for CONT. |
 | `$45` | 2 | `OLDTEXT` | basic | Text pointer where the program stopped, for CONT. |

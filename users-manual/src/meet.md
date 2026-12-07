@@ -19,7 +19,7 @@ screen, the sound, the keyboard, mouse and gamepads, and the SD card.
 | Memory | 32 KiB of main RAM, 512 KiB of extended RAM in 32 banks, and 256 KiB of RAM inside MIA for graphics, sound and files |
 | Screen | 320 × 200 pixels; a 40 × 25 text screen on top of a scrolling tile background and 256 sprites |
 | Colors | 16 palettes of 8 colors each, every color picked from 65,536 |
-| Sound | 4 voices, each sine, pulse, sawtooth, triangle or noise, with an envelope and stereo position; music plays in the background on its own |
+| Sound | 4 voices, each sine, pulse, sawtooth, triangle or noise, or the Commodore 64 SID's own waveforms, with an envelope and stereo position; hard sync, ring modulation and a resonant filter; music plays in the background on its own |
 | Input | keyboard, mouse and up to four gamepads |
 | Storage | a microSD card, with files and folders your computer can read too |
 | Language | Clementina BASIC: Microsoft BASIC with more than 100 extra keywords for graphics, sound, input and files |

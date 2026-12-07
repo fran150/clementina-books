@@ -433,7 +433,7 @@ a track, and goes back to 0 after 65535.
 A program can use it to act at a point in the music:
 
 ```basic
-10 SNDON: WAVE 0,1: ADSR 0,0,8,12,6
+10 SNDON: WAVE 0,64: ADSR 0,0,8,12,6
 20 TRACK 0,"T120 L8 O4 C D E F G A B > C"
 30 BAND 1
 40 IF CUE(0)<5 THEN 40

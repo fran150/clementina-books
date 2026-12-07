@@ -17,6 +17,7 @@ SAVE "HELLO.BAS"
 `SAVE` writes the program in memory to a file. It stays in memory too. To
 get it back later, even after switching off:
 
+<!-- example: files=HELLO.BAS:ffff0a009d202248454c4c4f2046524f4d20544845205344204341524422000000 -->
 ```basic
 LOAD "HELLO.BAS"
 RUN
@@ -85,6 +86,7 @@ again.
 Some programs, often games, are machine code rather than BASIC. They come as
 `.PRG` files, and `BRUN` loads and starts one:
 
+<!-- example: skip -->
 ```basic
 BRUN "GAME.PRG"
 ```
@@ -95,6 +97,7 @@ load into extended memory and say which bank to use. The emulator's sample
 card has one, a demo of colored bouncing balls with music, that loads into
 bank 1:
 
+<!-- example: skip -->
 ```basic
 BANK 1:BRUN "demo.prg"
 ```

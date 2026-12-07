@@ -8,8 +8,8 @@
 | `$10D50-$10FFF` | 688 | `FIRMWARE_RESERVED` | firmware | Reserved for future firmware state. |
 | `$11000-$1107F` | 128 | `INPUT` | input | Input state; clock snapshot at $11078-$1107F. |
 | `$11080-$11FFF` | 3,968 | `FIRMWARE_RESERVED` | firmware | Reserved for future firmware state. |
-| `$12000-$1204F` | 80 | `AUDIO` | audio | Audio header and four voices. |
-| `$12050-$12FFF` | 4,016 | `FIRMWARE_RESERVED` | firmware | Reserved for future firmware state. |
+| `$12000-$1205F` | 96 | `AUDIO` | audio | Audio header, four voices and the filter. |
+| `$12060-$12FFF` | 4,000 | `FIRMWARE_RESERVED` | firmware | Reserved for future firmware state. |
 | `$13000-$13BFF` | 3,072 | `SD_FS` | sd | SD/FS control block and buffers. |
 | `$13C00-$13FFF` | 1,024 | `FIRMWARE_RESERVED` | firmware | Reserved for future firmware state. |
 | `$14000-$3FFFF` | 180,224 | `PROGRAMS` | programs | Free. The firmware writes here only where a program points it (an index, a DMA copy, an SD transfer, a sequencer track), and no reset clears it. |

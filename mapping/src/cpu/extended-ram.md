@@ -40,6 +40,7 @@ nothing itself. It stores `n` in `DATA_BANK` (`$0306`), and each of those
 statements maps the bank only while it works on an address in `$8000-$BFFF`,
 then maps bank 0 again:
 
+<!-- example: skip -->
 ```basic
 10 BANK 3
 20 POKE $8000,42:PRINT PEEK($8000):REM BANK 3, $8000

@@ -362,7 +362,7 @@ centered. The change applies at once, also to a note that is sounding.
 | *position* | -64 to 63 | -64 hard left, 0 center, 63 hard right. |
 
 ```basic
-10 SNDON: WAVE 0,2: ADSR 0,0,8,12,6
+10 SNDON: WAVE 0,32: ADSR 0,0,8,12,6
 20 FOR P=-64 TO 63 STEP 8
 30 PAN 0,P: NOTE 0,48: DELAY 100
 40 NEXT: GATE 0,0
@@ -413,7 +413,7 @@ by itself after its last note, and `PLAYING` then returns 0.
 
 <!-- example: norun -->
 ```basic
-10 SNDON: WAVE 0,1: ADSR 0,0,8,12,6
+10 SNDON: WAVE 0,64: ADSR 0,0,8,12,6
 20 TRACK 0,"T200 L8 C D E F G"
 30 BAND 1
 40 IF PLAYING(0) THEN 40
@@ -523,9 +523,9 @@ See also: [TAB](t.md#tab), [SPC](s.md#spc), [POS](#pos), [STR$](s.md#str),
 
 **Statement** · `PULSE voice,width`
 
-Sets the pulse width of a sound voice: how much of each wave cycle is high.
-128 gives a square wave; values toward 0 or 255 give a thinner, more nasal
-sound. Only the pulse waveform, `WAVE voice,1`, uses it. At power-on, and
+Sets the pulse width of a sound voice: where in each wave cycle the pulse
+goes from low to high. 128 gives a square wave; values toward 0 or 255 give a
+thinner, more nasal sound. Only the pulse waveform, `WAVE voice,64`, uses it. At power-on, and
 after `SNDCLR`, every voice has width 128.
 
 | Argument | Range | Meaning |
@@ -534,7 +534,7 @@ after `SNDCLR`, every voice has width 128.
 | *width* | 0-255 | The width; 128 is square. |
 
 ```basic
-10 SNDON: WAVE 0,1: ADSR 0,0,8,12,6
+10 SNDON: WAVE 0,64: ADSR 0,0,8,12,6
 20 NOTE 0,36
 30 FOR W=128 TO 8 STEP -8: PULSE 0,W: DELAY 50: NEXT
 40 GATE 0,0

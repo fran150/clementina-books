@@ -9,7 +9,7 @@ the audio jack; in the emulator, out of your computer's speakers.
 ```basic
 NEW
 10 SNDON
-20 WAVE 0,1:ADSR 0,0,8,12,6
+20 WAVE 0,64:ADSR 0,0,8,12,6
 30 NOTE 0,48
 40 DELAY 500
 50 GATE 0,0
@@ -42,7 +42,7 @@ This plays a scale:
 
 ```basic
 NEW
-10 SNDON:WAVE 0,1:ADSR 0,0,8,12,6
+10 SNDON:WAVE 0,64:ADSR 0,0,8,12,6
 20 FOR I=1 TO 8
 30 READ N:NOTE 0,N:DELAY 300
 40 NEXT I
@@ -56,11 +56,14 @@ NEW
 
 | Shape | Sounds like |
 | --- | --- |
-| 0, sine | soft and pure, like a flute or a whistle |
-| 1, pulse | bright and hollow, the classic computer-game sound |
-| 2, sawtooth | buzzy and rich, like a brass or string section |
-| 3, triangle | mellow, between sine and pulse |
-| 4, noise | a hiss, for drums, explosions and wind |
+| 8, sine | soft and pure, like a flute or a whistle |
+| 16, triangle | mellow, between sine and pulse |
+| 32, sawtooth | buzzy and rich, like a brass or string section |
+| 64, pulse | bright and hollow, the classic computer-game sound |
+| 128, noise | a hiss, for drums, explosions and wind |
+
+Add shapes together to combine them, as the Commodore 64's SID chip does:
+`WAVE 0,80` (64 + 16) is a thin, reedy mix of pulse and triangle.
 
 `ADSR voice,attack,decay,sustain,release` shapes each note over time. Each
 number is 0 to 15:
@@ -84,6 +87,11 @@ Other voice settings:
 | `FREQ voice,hz` | Set a pitch in hertz instead of a note number. |
 | `SNDOFF` | Switch the sound off. `SNDCLR` also puts every voice back to its defaults. |
 
+MIA can also sound like the Commodore 64's SID chip in other ways: a filter
+that sweeps over a voice, set with `FILTER`, and voices that sync to or
+ring-modulate each other, set with `MPOKE` into MIA's sound registers. The
+*Programmer's Reference Guide* shows how.
+
 ## Music that plays by itself
 
 `NOTE` and `DELAY` make the program wait for every note. For music, write
@@ -92,7 +100,7 @@ program carries on:
 
 ```basic
 NEW
-10 SNDON:WAVE 0,1:ADSR 0,0,8,12,7
+10 SNDON:WAVE 0,64:ADSR 0,0,8,12,7
 20 TRACK 0,"T120 L8 O4 C D E F G4 G4 A A A A G2 F F F F E2"
 30 BAND 1
 40 PRINT "THE MUSIC PLAYS ON ITS OWN"
@@ -127,9 +135,9 @@ This plays a melody over a bass line, and repeats it forever from the `|`:
 ```basic
 NEW
 10 SNDON
-20 WAVE 0,1:ADSR 0,0,8,12,7
+20 WAVE 0,64:ADSR 0,0,8,12,7
 30 TRACK 0,"T120 L8 O4 C D E F | G4 G4 A A A A G2 F F F F E2"
-40 WAVE 1,2:ADSR 1,0,6,10,6
+40 WAVE 1,32:ADSR 1,0,6,10,6
 50 TRACK 1,"T120 L4 O2 C G | C G C G C G"
 60 BAND 1
 ```
@@ -147,19 +155,20 @@ caught up with the rest of the band:
 ```basic
 NEW
 10 SNDON
-20 WAVE 0,1:ADSR 0,0,8,12,7:TRACK 0,"T120 L8 O4 C D E F | G4 G4 A A A A G2 F F F F E2"
-30 WAVE 1,2:ADSR 1,0,6,10,6:TRACK 1,"T120 L4 O2 C G | C G C G C G"
+20 WAVE 0,64:ADSR 0,0,8,12,7
+25 TRACK 0,"T120 L8 O4 C D E F | G4 G4 A A A A G2 F F F F E2"
+30 WAVE 1,32:ADSR 1,0,6,10,6:TRACK 1,"T120 L4 O2 C G | C G C G C G"
 40 BAND 1
 50 PRINT "PRESS A KEY FOR AN EXPLOSION, Q TO QUIT"
 60 GET K$:IF K$="Q" OR K$="q" THEN END
 70 VTAKE 1
-80 WAVE 1,4:ADSR 1,0,2,0,3:NOTE 1,24
+80 WAVE 1,128:ADSR 1,0,2,0,3:NOTE 1,0
 90 DELAY 400
-100 WAVE 1,2:ADSR 1,0,6,10,6:VGIVE 1
+100 WAVE 1,32:ADSR 1,0,6,10,6:VGIVE 1
 110 GOTO 60
 ```
 
-Each key press borrows the bass voice for a noise burst (`WAVE 1,4`) and
+Each key press borrows the bass voice for a noise burst (`WAVE 1,128`) and
 then gives it back. `GET` waits for a key, and while it waits it takes
 `Ctrl+C` as an ordinary key, so the program offers Q to quit; `END` stops
 the music too.

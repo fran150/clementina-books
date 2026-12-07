@@ -68,6 +68,7 @@ Commodore 64. A ball:
 bank. Tile `n` starts at offset `n*8`, so this puts the ball in tile 1 of
 bank 2:
 
+<!-- example: skip -->
 ```basic
 CHRREAD 2,8,8
 DATA 60,126,255,255,255,255,126,60

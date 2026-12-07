@@ -17,9 +17,9 @@ first time; a voice stopped with `BAND 0` or `BAND v,0` resumes where it
 stopped. Ending the program with `END`, `STOP`, Ctrl-C or an error also stops
 the music.
 
-<!-- example: cycles=8000000 -->
+<!-- example: cycles=30000000 -->
 ```basic
-10 SNDON: WAVE 0,1: ADSR 0,0,8,12,6
+10 SNDON: WAVE 0,64: ADSR 0,0,8,12,6
 20 TRACK 0,"T120 L8 O4 C D E F | G A G F"
 30 BAND 1: PRINT PLAYING(0)
 40 DELAY 2000

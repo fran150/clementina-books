@@ -28,15 +28,15 @@ The descriptors' fields are set through the configuration fields
 | `$70-$BF` | MIA: video | Local and render control, palettes, CHR banks, background tables, overlay. |
 | `$C0-$DF` | MIA: video | Sprites 0-31, one record each. |
 | `$E0-$E5` | MIA: SD | The SD block's buffers. |
-| `$E6-$EF` | MIA: audio | The audio block, each voice, the header, each voice's sequencer status. |
-| `$F0-$FF` | Kernel | The console's scroll and the MIA memory routines; `$F6-$FF` reserved. |
+| `$E6-$F0` | MIA: audio | The audio block, each voice, the header, each voice's sequencer status, the filter. |
+| `$F1-$FF` | Kernel | The console's scroll and the MIA memory routines; `$F7-$FF` reserved. |
 
 ## The rules
 
 - **`$00-$4F` are yours.** Nothing else sets or moves them, so a descriptor
   set up once keeps its place across kernel calls and interrupts. The SDK's
   game runtime, when a program links it, takes `$40` and `$41`.
-- **MIA's ids are for programs too.** `$50-$EF` are the documented way to
+- **MIA's ids are for programs too.** `$50-$F0` are the documented way to
   reach video, input, audio and SD memory, and programs use them. The kernel
   and BASIC use them as well and set the address before each use, so their
   current address doesn't survive a kernel call: `CHROUT`, for one, moves
@@ -46,7 +46,7 @@ The descriptors' fields are set through the configuration fields
 - **Interrupts are safe.** The kernel's interrupt handler saves and restores
   both window bindings and `CFG_SELECT` with `MIA_CTX`, so a program's
   bindings survive an interrupt.
-- **Never change `$F0-$FF`.**
+- **Never change `$F1-$FF`.**
 
 ## The ids the kernel uses
 
@@ -58,8 +58,8 @@ The descriptors' fields are set through the configuration fields
 | `$87` | `video_init` and `KERN_SET_BACKDROP`: the backdrop color. |
 | `$B8` | The console's character cursor: set to the cell at `CURSOR_X`, `CURSOR_Y` before each write. |
 | `$B9` | The console's attribute cursor, the same cell in the attribute table. |
-| `$F0-$F3` | Scrolling: the overlay's characters and attributes copied up one row by a MIA copy. |
-| `$F4-$F5` | Source and destination of the kernel's MIA memory copy, fill and rectangle routines, behind BASIC's `MPEEK`, `MPOKE`, `MCOPY` and `MFILL`. |
+| `$F1-$F4` | Scrolling: the overlay's characters and attributes copied up one row by a MIA copy. |
+| `$F5-$F6` | Source and destination of the kernel's MIA memory copy, fill and rectangle routines, behind BASIC's `MPEEK`, `MPOKE`, `MCOPY` and `MFILL`. |
 | `$60` | Reading the input block, one byte at a time. |
 | `$E0`, `$E4` | `KERN_LOAD`: the SD control block and the transfer buffer. |
 
@@ -340,7 +340,8 @@ independent buffers.
 
 ### 230　　$E6　　MIA_AUDIO_INDEX_ALL
 
-Streams all 80 audio bytes from `$12000`: header and four voice records.
+Streams all 96 audio bytes from `$12000`: the header, the four voice
+records and the filter.
 It is useful for a whole-block snapshot or initialization. Live MIA audio
 may be reading the same fields, so a program should follow the documented
 control sequence when changing voices.
@@ -349,7 +350,7 @@ control sequence when changing voices.
 
 One 16-byte index per voice, starting at `$12010`, `$12020`, `$12030`
 and `$12040`. Each record contains frequency, envelope, waveform, pan,
-control, volume and sequencer status. The [audio chapter](../mia/audio.md#a-voice)
+control, volume, sequencer status and the modulation source. The [audio chapter](../mia/audio.md#a-voice)
 explains the common offsets.
 
 ### 235　　$EB　　MIA_AUDIO_INDEX_HEADER
@@ -365,21 +366,28 @@ and `$12049`. Each gives a two-byte note index and a sequencer status
 byte. MIA updates them while a track plays; they are for observing
 progress, not choosing a new note.
 
-### 240–243　　$F0–$F3　　Kernel scroll indexes
+### 240　　$F0　　MIA_AUDIO_INDEX_FILTER
+
+Streams the 16-byte audio filter block at `$12050`: cutoff, resonance,
+mode and the voices routed through it. Like the other audio indexes it
+steps on each access and wraps after its 16 bytes. The
+[audio chapter](../mia/audio.md#the-filter) explains the fields.
+
+### 241–244　　$F1–$F4　　Kernel scroll indexes
 
 The kernel configures these four descriptors as source and destination
 pairs for scrolling overlay tile numbers and attributes upward by one row.
 Their addresses and positions change during a scroll. Programs must leave
 them to the kernel, because console output can scroll at any time.
 
-### 244–245　　$F4–$F5　　Kernel memory indexes
+### 245–246　　$F5–$F6　　Kernel memory indexes
 
 Source and destination descriptors for the kernel's MIA copy, fill and
 rectangle services. BASIC's `MPEEK`, `MPOKE`, `MCOPY` and `MFILL` use those
 services, which configure the descriptors as needed. A program should use
 its own `$00-$4F` indexes for persistent cursor state.
 
-### 246–255　　$F6–$FF　　Kernel reserved
+### 247–255　　$F7–$FF　　Kernel reserved
 
 These ids are held for later kernel services. They are not presently
 configured for a documented application range and are not available as

@@ -34,7 +34,7 @@ held level, and fades when released.
 The new envelope applies at once, also to a note that is sounding.
 
 ```basic
-10 SNDON: WAVE 0,1
+10 SNDON: WAVE 0,64
 20 ADSR 0,0,8,12,6: NOTE 0,48: DELAY 300: GATE 0,0
 30 DELAY 500
 40 ADSR 0,10,8,15,12: NOTE 0,48: DELAY 300: GATE 0,0

@@ -2,7 +2,7 @@
 
 ### Audio block
 
-The audio block starts at `$12000`: a 16-byte header, then 4 voice records of 16 bytes.
+The audio block starts at `$12000`: a 16-byte header, then 4 voice records of 16 bytes, then the 16-byte filter block.
 
 Header:
 
@@ -45,6 +45,7 @@ Voice record:
 | `$09` | `MIA_AUDIO_VOICE_SEQ_NOTE_INDEX_L` |
 | `$0A` | `MIA_AUDIO_VOICE_SEQ_NOTE_INDEX_H` |
 | `$0B` | `MIA_AUDIO_VOICE_SEQ_STATUS` |
+| `$0C` | `MIA_AUDIO_VOICE_MOD_SOURCE` |
 
 Voice control bits:
 
@@ -52,24 +53,44 @@ Voice control bits:
 | --- | --- |
 | 0 | `MIA_AUDIO_CONTROL_GATE` |
 | 1 | `MIA_AUDIO_CONTROL_RESET_PHASE` |
+| 2 | `MIA_AUDIO_CONTROL_SYNC` |
+| 3 | `MIA_AUDIO_CONTROL_RING` |
 
 Waveforms:
 
 | Value | Name |
 | --- | --- |
-| 0 | `MIA_AUDIO_WAVE_SINE` |
-| 1 | `MIA_AUDIO_WAVE_PULSE` |
-| 2 | `MIA_AUDIO_WAVE_SAW` |
-| 3 | `MIA_AUDIO_WAVE_TRIANGLE` |
-| 4 | `MIA_AUDIO_WAVE_NOISE` |
+| 8 | `MIA_AUDIO_WAVE_SINE` |
+| 16 | `MIA_AUDIO_WAVE_TRIANGLE` |
+| 32 | `MIA_AUDIO_WAVE_SAW` |
+| 64 | `MIA_AUDIO_WAVE_PULSE` |
+| 128 | `MIA_AUDIO_WAVE_NOISE` |
+
+Filter block, `$12050`:
+
+| Offset | Field |
+| --- | --- |
+| `$00` | `MIA_AUDIO_FILTER_CUTOFF_L` |
+| `$01` | `MIA_AUDIO_FILTER_CUTOFF_H` |
+| `$02` | `MIA_AUDIO_FILTER_RESONANCE` |
+| `$03` | `MIA_AUDIO_FILTER_MODE` |
+| `$04` | `MIA_AUDIO_FILTER_ROUTE` |
+
+Filter mode bits:
+
+| Bit | Name |
+| --- | --- |
+| 0 | `MIA_AUDIO_FILTER_MODE_LOW_PASS` |
+| 1 | `MIA_AUDIO_FILTER_MODE_BAND_PASS` |
+| 2 | `MIA_AUDIO_FILTER_MODE_HIGH_PASS` |
 
 Sequencer opcodes:
 
 | Opcode | Name | Payload | Effect |
 | --- | --- | --- | --- |
 | `$00` | `MIA_SEQ_OP_END` |  | stop decoding this voice's track |
-| `$01` | `MIA_SEQ_OP_NOTE` | freq_l, freq_h, dur_l, dur_m, dur_h | write FREQ_L/FREQ_H, gate off then on with phase reset so the envelope restarts from attack, last exactly dur ticks counting the decode tick (dur 0 lasts 1), advance note_index |
-| `$02` | `MIA_SEQ_OP_REST` | dur_l, dur_m, dur_h | gate off, last exactly dur ticks counting the decode tick (dur 0 lasts 1), advance note_index |
+| `$01` | `MIA_SEQ_OP_NOTE` | freq_l, freq_h, dur_l, dur_m, dur_h | write FREQ_L/FREQ_H, gate off then on with phase reset so the envelope restarts from attack (CONTROL's SYNC and RING bits are kept), last exactly dur ticks counting the decode tick (dur 0 lasts 1), advance note_index |
+| `$02` | `MIA_SEQ_OP_REST` | dur_l, dur_m, dur_h | gate off (CONTROL's SYNC and RING bits are kept), last exactly dur ticks counting the decode tick (dur 0 lasts 1), advance note_index |
 | `$03` | `MIA_SEQ_OP_SET_WAVE` | waveform | write WAVEFORM |
 | `$04` | `MIA_SEQ_OP_SET_ADSR` | attack_decay, sustain_release | write both envelope bytes |
 | `$05` | `MIA_SEQ_OP_SET_PAN` | pan | write PAN |
@@ -77,3 +98,5 @@ Sequencer opcodes:
 | `$07` | `MIA_SEQ_OP_SET_PULSE` | pulse_width | write PULSE_WIDTH |
 | `$08` | `MIA_SEQ_OP_JUMP` | offset_l, offset_m, offset_h | set cursor to (address right after this record) + offset, a signed 24-bit little-endian self-relative value; does not advance note_index; used for looping instead of a dedicated LOOP opcode |
 | `$09` | `MIA_SEQ_OP_TIE` | freq_l, freq_h, dur_l, dur_m, dur_h | while the gate is up, write FREQ_L/FREQ_H only so the sounding note carries on without a new attack; with the voice released, or where catch-up resumes on it, act exactly like NOTE; last exactly dur ticks counting the decode tick (dur 0 lasts 1), advance note_index |
+| `$0A` | `MIA_SEQ_OP_SET_MOD` | flags, source | set the voice's CONTROL SYNC and RING bits from flags bits 2-3, its filter ROUTE bit from flags bit 4 (modFilterBit), and MOD_SOURCE from source bits 0-1; the gate is left as it is, so nothing restarts |
+| `$0B` | `MIA_SEQ_OP_SET_FILTER` | cutoff_l, cutoff_h, resonance, mode | write the shared filter's CUTOFF, RESONANCE and MODE |

@@ -31,6 +31,8 @@
 | Steps per beat a song may use | 1, 2, 3, 4, 6, 8 | `songStepsPerBeat` |
 | Song tempo, beats per minute (lowest, highest) | 20, 400 | `songBpm` |
 | MIA audio sample rate (Hz) | 24,000 | `audioTickHz` |
+| Data assets in a project | 255 | `maxDataPerProject` |
+| Bytes in one data asset | 507,904 | `maxDataBytes` |
 
 Asset file formats (portable format version 1):
 
@@ -47,3 +49,4 @@ Asset file formats (portable format version 1):
 | instrument | `clementina-instrument` |
 | sound | `clementina-sound` |
 | song | `clementina-song` |
+| data | `clementina-data` |

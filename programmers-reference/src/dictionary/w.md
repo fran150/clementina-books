@@ -38,24 +38,29 @@ See also: [PEEK](p.md#peek), [DELAY](d.md#delay), [AND](operators.md#and).
 
 **Statement** · `WAVE voice,waveform`
 
-Chooses the waveform of a voice, which gives it its sound. The change takes
+Chooses the waveforms of a voice, which give it its sound. The change takes
 effect at once, also on a note that is sounding.
 
 | Argument | Range | Meaning |
 | --- | --- | --- |
 | *voice* | 0-3 | The voice. |
-| *waveform* | 0-4 | 0 sine, 1 pulse, 2 sawtooth, 3 triangle, 4 noise. |
+| *waveform* | 0-248 | 8 sine, 16 triangle, 32 sawtooth, 64 pulse, 128 noise, or several added together; 0 is silent. |
 
-Voices start with the pulse wave, whose width `PULSE` sets.
+The numbers are the Commodore 64 SID's waveform bits, with 8 for a sine.
+Several added together sound combined, as on the SID: 80 is pulse and
+triangle ([Sound](../basic/sound.md#the-sids-sound)). A number that is not
+such a sum gives `?ILLEGAL QUANTITY ERROR`. Voices start with the pulse
+wave, whose width `PULSE` sets.
 
 ```basic
-10 SNDON: ADSR 0,0,8,12,6
-20 FOR W=0 TO 4
+10 SNDON: ADSR 0,0,8,12,6: W=8
+20 FOR I=1 TO 5
 30 WAVE 0,W: NOTE 0,48: DELAY 400: GATE 0,0: DELAY 200
-40 NEXT
+40 W=W*2: NEXT
 ```
 
-plays middle C with each waveform in turn.
+plays middle C with each waveform in turn: sine, triangle, sawtooth, pulse
+and noise.
 
 See also: [PULSE](p.md#pulse), [ADSR](a.md#adsr), [NOTE](n.md#note),
 [Sound](../basic/sound.md).

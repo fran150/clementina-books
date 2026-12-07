@@ -100,7 +100,7 @@ export const SCHEMAS = [
   ['background', 'background.schema.json'], ['overlay', 'overlay.schema.json'],
   ['shape', 'shape.schema.json'], ['animation', 'animation.schema.json'],
   ['instrument', 'instrument.schema.json'], ['sound', 'sound.schema.json'],
-  ['song', 'song.schema.json'], ['load-plan', 'load-plan.schema.json'],
+  ['song', 'song.schema.json'], ['data', 'data.schema.json'], ['load-plan', 'load-plan.schema.json'],
 ];
 
 /** The pattern of an address written as hex in clementina.yaml (`$7000`, `0x7000`). */
@@ -126,6 +126,7 @@ function schemaRule(node) {
   if (node.minimum !== undefined && node.maximum !== undefined) out.push(`${num(node.minimum)} to ${num(node.maximum)}`);
   else if (node.minimum !== undefined) out.push(`at least ${num(node.minimum)}`);
   else if (node.maximum !== undefined) out.push(`at most ${num(node.maximum)}`);
+  if (node.multipleOf !== undefined) out.push(`a multiple of ${node.multipleOf}`);
   const len = (lo, hi, unit) => (lo === 1 && hi === undefined ? 'not empty' : lo !== undefined && hi !== undefined ? (lo === hi ? `exactly ${lo} ${unit}` : `${lo} to ${hi} ${unit}`)
     : lo !== undefined ? `at least ${lo} ${unit}` : hi !== undefined ? `at most ${hi} ${unit}` : null);
   const chars = len(node.minLength, node.maxLength, 'characters'), items = len(node.minItems, node.maxItems, 'items');
@@ -138,6 +139,11 @@ function schemaRule(node) {
     // A manifest address: a number, or hex text the SDK turns into one.
     if (a.type === 'string' && a.pattern === HEX_ADDRESS) continue;
     const r = schemaRule(a); if (r) out.push(alts.some(b => b.pattern === HEX_ADDRESS) ? r : `${schemaType(a)}: ${r}`);
+  }
+  // Alternatives under one type narrow it: a waveform is 0 to 4 or one of the SID's values.
+  if (alts && node.type && alts.every(a => !a.properties && !a.required)) {
+    const rules = alts.map(schemaRule).filter(Boolean);
+    if (rules.length) out.push(rules.join(', or '));
   }
   if (node.propertyNames?.pattern) out.push(`names match ${code(node.propertyNames.pattern)}`);
   return out.join('; ');
@@ -197,6 +203,8 @@ export const ASSET_LIMITS = {
   songStepsPerBeat: 'Steps per beat a song may use',
   songBpm: 'Song tempo, beats per minute (lowest, highest)',
   audioTickHz: 'MIA audio sample rate (Hz)',
+  maxDataPerProject: 'Data assets in a project',
+  maxDataBytes: 'Bytes in one data asset',
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -299,13 +307,17 @@ export const TABLES = [
     const a = s['audio.json'], block = s['mia-ram-map.json'].blocks.find(b => b.name === 'AUDIO');
     const offsets = (o, prefix) => table(['Offset', 'Field'], Object.entries(o).map(([k, v]) => [code(hex(v)), code(`${prefix}${k}`)]));
     const bits = (o, prefix) => table(['Bit', 'Name'], Object.entries(o).map(([k, v]) => [v, code(`${prefix}${k}`)]));
-    return [`The audio block starts at ${code(hex(block.start))}: a ${a.headerBytes}-byte header, then ${a.voices} voice records of ${a.voiceRecordBytes} bytes.`, '',
+    const filterStart = block.start + a.headerBytes + a.voices * a.voiceRecordBytes;
+    const filter = a.filterOffsets ? ['', `Filter block, ${code(hex(filterStart, 5))}:`, '', offsets(a.filterOffsets, 'MIA_AUDIO_FILTER_'),
+      '', 'Filter mode bits:', '', bits(a.filterModeBits, 'MIA_AUDIO_FILTER_MODE_')] : [];
+    return [`The audio block starts at ${code(hex(block.start))}: a ${a.headerBytes}-byte header, then ${a.voices} voice records of ${a.voiceRecordBytes} bytes${a.filterBytes ? `, then the ${a.filterBytes}-byte filter block` : ''}.`, '',
       'Header:', '', offsets(a.headerOffsets, 'MIA_AUDIO_HEADER_'),
       '', 'Header status bits:', '', bits(a.headerStatusBits, 'MIA_AUDIO_STATUS_'),
       '', 'Header flag bits:', '', bits(a.headerFlagBits, 'MIA_AUDIO_FLAG_'),
       '', 'Voice record:', '', offsets(a.voiceOffsets, 'MIA_AUDIO_VOICE_'),
       '', 'Voice control bits:', '', bits(a.controlBits, 'MIA_AUDIO_CONTROL_'),
       '', 'Waveforms:', '', table(['Value', 'Name'], a.waveforms.map(w => [w.id, code(`MIA_AUDIO_WAVE_${w.name.toUpperCase()}`)])),
+      ...filter,
       '', 'Sequencer opcodes:', '', table(['Opcode', 'Name', 'Payload', 'Effect'], a.sequencer.opcodes.map(o => [code(hex(o.id)), code(`MIA_SEQ_OP_${o.name}`), o.payload.join(', '), o.effect]))].join('\n');
   }},
 
@@ -368,7 +380,10 @@ export const TABLES = [
     const st = s['storage.json'], control = st.regions.find(r => r.name === 'CONTROL');
     for (const f of st.controlFields) add(`MIA_SD_CONTROL_${f.name}`, range(control.start + f.offset, f.size, 5), 'MIA RAM');
     const audio = s['mia-ram-map.json'].blocks.find(b => b.name === 'AUDIO');
-    for (const [k, v] of Object.entries(s['audio.json'].headerOffsets)) add(`MIA_AUDIO_HEADER_${k}`, hex(audio.start + v, 5), 'MIA RAM');
+    const a = s['audio.json'];
+    for (const [k, v] of Object.entries(a.headerOffsets)) add(`MIA_AUDIO_HEADER_${k}`, hex(audio.start + v, 5), 'MIA RAM');
+    const filterStart = audio.start + a.headerBytes + a.voices * a.voiceRecordBytes;
+    for (const [k, v] of Object.entries(a.filterOffsets ?? {})) add(`MIA_AUDIO_FILTER_${k}`, hex(filterStart + v, 5), 'MIA RAM');
     const seen = new Set(), unique = rows.filter(r => !seen.has(r.join()) && seen.add(r.join()));
     unique.sort((a, b) => a[0].localeCompare(b[0], 'en') || a[1].localeCompare(b[1]));
     return [`Every name the specs give an address, id or offset, in alphabetical order. CPU addresses are in the 6502's 64 KiB, MIA RAM addresses in MIA's 256 KiB, and the other spaces are numbered separately.`, '',

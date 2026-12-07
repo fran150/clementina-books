@@ -74,8 +74,8 @@ The flags:
 | `$50-$6F` | Input, set up by MIA. |
 | `$70-$DF` | Video, set up by MIA. |
 | `$E0-$E5` | SD card and files, set up by MIA. |
-| `$E6-$EF` | Sound, set up by MIA. |
-| `$F0-$FF` | The kernel and BASIC. |
+| `$E6-$F0` | Sound, set up by MIA. |
+| `$F1-$FF` | The kernel and BASIC. |
 
 MIA sets up its own indexes when it starts: each covers one structure, such
 as the text screen or one palette, steps forward one byte on every read and

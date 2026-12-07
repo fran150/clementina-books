@@ -7,7 +7,8 @@ Every ```basic block in the book's Markdown is an example, and so is every
 all start with a line number is a program: it is typed, then RUN. Any other
 block is typed line by line in direct mode. When a ```text block follows it
 (only blank lines between), that is the expected output: its lines must appear
-on the emulator's screen, in order and next to each other. Any "?... ERROR"
+on the emulator's screen, in order and next to each other (for direct-mode
+lines, the typed lines, READY. and blank rows between them don't count). Any "?... ERROR"
 on the screen fails the example unless the expected output shows it.
 
 An HTML comment just before a block tunes it:
@@ -81,10 +82,19 @@ def assemble(source, org, sdk):
         cfg = os.path.join(tmp, "link.cfg")
         open(cfg, "w").write(LINKER % (org, 0xC000 - org))
         obj, out = os.path.join(tmp, "example.o"), os.path.join(tmp, "example.bin")
-        include = os.path.join(sdk, "packages", "runtime", "asm")
+        include = os.path.join(sdk, "packages", "lib", "asm")
         subprocess.run(["ca65", "--cpu", "65C02", "-I", include, "-o", obj, src], check=True)
         subprocess.run(["ld65", "-C", cfg, "-o", out, obj], check=True)
         return org.to_bytes(2, "little") + open(out, "rb").read()
+
+
+def block_lines(text, block):
+    """A block's lines less its opening fence's indentation, which a block in
+    a list item has. Unlike textwrap.dedent, this keeps BASIC's leading space
+    before a printed number."""
+    indent = block.start() - (text.rfind("\n", 0, block.start()) + 1)
+    lines = block.group(2).rstrip("\n").splitlines()
+    return [line[indent:] if not line[:indent].strip() else line for line in lines]
 
 
 def examples_in(path, sdk):
@@ -112,7 +122,7 @@ def examples_in(path, sdk):
         if i + 1 < len(blocks) and blocks[i + 1].group(1) == "text":
             gap = text[block.end() : blocks[i + 1].start()]
             if gap.strip() == "":
-                expected = textwrap.dedent(blocks[i + 1].group(2)).rstrip("\n").splitlines()
+                expected = block_lines(text, blocks[i + 1])
         line_no = text[: block.start()].count("\n") + 1
         typed = list(lines)
         if options.get("with") == "previous" and previous_program:
@@ -140,12 +150,18 @@ def examples_in(path, sdk):
         }
 
 
-def contains(screen, expected):
+def contains(screen, expected, typed=()):
+    """Whether the expected lines are on the screen in order and next to each
+    other. Several direct-mode lines print their output between the lines
+    typed, BASIC's READY. and blank rows, so the rows are also tried without
+    those."""
+    skip = {"", "READY."} | {line.rstrip() for line in typed}
     rows = [row.rstrip() for row in screen]
     want = [line.rstrip() for line in expected]
-    for start in range(len(rows) - len(want) + 1):
-        if rows[start : start + len(want)] == want:
-            return True
+    for candidate, lines in ((rows, want), ([r for r in rows if r not in skip], [w for w in want if w])):
+        for start in range(len(candidate) - len(lines) + 1):
+            if candidate[start : start + len(lines)] == lines:
+                return True
     return False
 
 
@@ -193,7 +209,7 @@ def main():
         screen = result["screen"]
         problems = []
         expected = example["expected"]
-        if expected is not None and not contains(screen, expected):
+        if expected is not None and not contains(screen, expected, example["lines"]):
             problems.append("expected output not on screen")
         errors = [row.strip() for row in screen if re.search(r"\?[A-Z'/ ]+ERROR", row)]
         if errors and not (expected and any("ERROR" in line for line in expected)):

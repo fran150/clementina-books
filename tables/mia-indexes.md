@@ -4,7 +4,7 @@
 
 | Ids | Owner | Name | Reset address and length | Description |
 | --- | --- | --- | --- | --- |
-| `$00-$4F` | programs |  |  | Free for programs. Never configured or touched by the firmware, the kernel or BASIC. The SDK game runtime is part of the program that links it and takes $40-$41. |
+| `$00-$4F` | programs |  |  | Free for programs. Never configured or touched by the firmware, the kernel or BASIC. The SDK's Clementina library is part of the program that links it and takes $40-$44: $40-$41 for copies and loads, $42 for the sprite stream, $43-$44 for text. |
 | `$50-$57` | input | `MIA_INPUT_INDEX_KEYBOARD_PROBE_0` | $11000, 1 byte | Keyboard/Keypad bitmap probes. CMD_INPUT_SET_PROBE moves one within the 32-byte bitmap; probes never step. |
 | `$58-$5F` | input | `MIA_INPUT_INDEX_CONSUMER_PROBE_0` | $11020, 1 byte | Consumer bitmap probes. CMD_INPUT_SET_PROBE moves one within the 32-byte bitmap; probes never step. |
 | `$60` | input | `MIA_INPUT_INDEX_INPUT_STATE` | $11000, 128 bytes | Stream the complete input state block. |
@@ -45,7 +45,7 @@
 | `$E3` | sd | `MIA_FS_INDEX_DIR_ENTRY` | $13340, 256 bytes | Directory entry/result buffer. |
 | `$E4` | sd | `MIA_FS_INDEX_TRANSFER` | $13440, 1,984 bytes | File transfer buffer. |
 | `$E5` | sd | `MIA_FS_INDEX_PATH2` | $13440, 256 bytes | Secondary path buffer, overlaid on the first 256 bytes of the transfer buffer. |
-| `$E6` | audio | `MIA_AUDIO_INDEX_ALL` | $12000, 80 bytes | Whole audio block. |
+| `$E6` | audio | `MIA_AUDIO_INDEX_ALL` | $12000, 96 bytes | Whole audio block. |
 | `$E7` | audio | `MIA_AUDIO_INDEX_VOICE0` | $12010, 16 bytes | Voice 0 record. |
 | `$E8` | audio | `MIA_AUDIO_INDEX_VOICE1` | $12020, 16 bytes | Voice 1 record. |
 | `$E9` | audio | `MIA_AUDIO_INDEX_VOICE2` | $12030, 16 bytes | Voice 2 record. |
@@ -55,13 +55,14 @@
 | `$ED` | audio | `MIA_AUDIO_INDEX_SEQ_VOICE1` | $12029, 3 bytes | Voice 1 sequencer status (SEQ_NOTE_INDEX_L/H, SEQ_STATUS). |
 | `$EE` | audio | `MIA_AUDIO_INDEX_SEQ_VOICE2` | $12039, 3 bytes | Voice 2 sequencer status (SEQ_NOTE_INDEX_L/H, SEQ_STATUS). |
 | `$EF` | audio | `MIA_AUDIO_INDEX_SEQ_VOICE3` | $12049, 3 bytes | Voice 3 sequencer status (SEQ_NOTE_INDEX_L/H, SEQ_STATUS). |
-| `$F0` | kernel | `KIDX_SCROLL_NT_SRC` |  | Scroll DMA source: overlay nametable + 40. The kernel configures it before each use. |
-| `$F1` | kernel | `KIDX_SCROLL_NT_DST` |  | Scroll DMA destination: overlay nametable base. The kernel configures it before each use. |
-| `$F2` | kernel | `KIDX_SCROLL_ATTR_SRC` |  | Scroll DMA source: overlay attributes + 40. The kernel configures it before each use. |
-| `$F3` | kernel | `KIDX_SCROLL_ATTR_DST` |  | Scroll DMA destination: overlay attributes base. The kernel configures it before each use. |
-| `$F4` | kernel | `KIDX_MEMORY_SRC` |  | Source for the kernel's MIA memory copy, fill and rectangle services. The kernel configures it before each use. |
-| `$F5` | kernel | `KIDX_MEMORY_DST` |  | Destination for the same services. The kernel configures it before each use. |
-| `$F6-$FF` | kernel |  |  | Reserved for the kernel. |
+| `$F0` | audio | `MIA_AUDIO_INDEX_FILTER` | $12050, 16 bytes | Audio filter block (CUTOFF_L/H, RESONANCE, MODE, ROUTE). |
+| `$F1` | kernel | `KIDX_SCROLL_NT_SRC` |  | Scroll DMA source: overlay nametable + 40. The kernel configures it before each use. |
+| `$F2` | kernel | `KIDX_SCROLL_NT_DST` |  | Scroll DMA destination: overlay nametable base. The kernel configures it before each use. |
+| `$F3` | kernel | `KIDX_SCROLL_ATTR_SRC` |  | Scroll DMA source: overlay attributes + 40. The kernel configures it before each use. |
+| `$F4` | kernel | `KIDX_SCROLL_ATTR_DST` |  | Scroll DMA destination: overlay attributes base. The kernel configures it before each use. |
+| `$F5` | kernel | `KIDX_MEMORY_SRC` |  | Source for the kernel's MIA memory copy, fill and rectangle services. The kernel configures it before each use. |
+| `$F6` | kernel | `KIDX_MEMORY_DST` |  | Destination for the same services. The kernel configures it before each use. |
+| `$F7-$FF` | kernel |  |  | Reserved for the kernel. |
 
 Flag bits (`CFG_IDXA_FLAGS`, `CFG_IDXB_FLAGS`):
 

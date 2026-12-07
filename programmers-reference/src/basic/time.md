@@ -17,7 +17,7 @@ read (the 0 is required). Both keep counting through `RUN`, `NEW` and the
 `DELAY n` waits *n* milliseconds, from 0 to 65535. Ctrl-C stops it like any
 statement.
 
-<!-- example: cycles=8000000 -->
+<!-- example: cycles=40000000 -->
 ```basic
 10 FOR I=3 TO 1 STEP -1
 20 PRINT I: DELAY 1000

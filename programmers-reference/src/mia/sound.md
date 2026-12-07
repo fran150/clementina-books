@@ -2,15 +2,16 @@
 
 MIA's sound generator is the one BASIC plays ([Sound](../basic/sound.md)):
 four voices, each with a waveform, a pitch, an envelope, a volume and a
-stereo position. It is not a sample player. A program writes a few bytes when
+stereo position, with the Commodore 64 SID's waveforms, sync, ring
+modulation and filter besides. It is not a sample player. A program writes a few bytes when
 a note changes, and MIA does the rest, 24,000 times a second, without the
 6502. It can also play a whole tune by itself from a list of notes in its
 RAM, the **sequencer** BASIC's `TRACK` and `BAND` use.
 
 ## The audio block
 
-The sound settings are 80 bytes of MIA RAM from `$12000`: a 16-byte header,
-then a 16-byte record for each voice.
+The sound settings are 96 bytes of MIA RAM from `$12000`: a 16-byte header,
+a 16-byte record for each voice, then 16 bytes for the filter.
 
 {{#include ../../../tables/mia-audio.md}}
 
@@ -18,10 +19,11 @@ MIA's indexes for them:
 
 | Index | `mia.inc` name | Covers |
 | --- | --- | --- |
-| `$E6` | `MIA_AUDIO_INDEX_ALL` | The whole block, 80 bytes. |
+| `$E6` | `MIA_AUDIO_INDEX_ALL` | The whole block, 96 bytes. |
 | `$E7-$EA` | `MIA_AUDIO_INDEX_VOICE0` + *v* | Voice *v*'s record, 16 bytes. |
 | `$EB` | `MIA_AUDIO_INDEX_HEADER` | The header, 16 bytes. |
 | `$EC-$EF` | `MIA_AUDIO_INDEX_SEQ_VOICE0` + *v* | Voice *v*'s sequencer status, 3 bytes. |
+| `$F0` | `MIA_AUDIO_INDEX_FILTER` | The filter, 16 bytes. |
 
 ## A voice's record
 
@@ -31,12 +33,13 @@ MIA's indexes for them:
 | 2 | The pulse width, for the pulse waveform: 128 is a square wave. |
 | 3 | Attack rate in the high four bits, decay rate in the low four. |
 | 4 | Sustain level in the high four bits, release rate in the low four. |
-| 5 | The waveform: 0 sine, 1 pulse, 2 sawtooth, 3 triangle, 4 noise. |
+| 5 | The waveform, one bit each: `$08` sine, `$10` triangle, `$20` sawtooth, `$40` pulse, `$80` noise ([below](#waveforms)). |
 | 6 | The stereo position, signed: -64 (`$C0`) left, 0 center, 63 (`$3F`) right. |
-| 7 | Control: bit 0 is the gate, bit 1 restarts the waveform's cycle. |
+| 7 | Control: bit 0 is the gate, bit 1 restarts the waveform's cycle, bit 2 is sync and bit 3 ring modulation. |
 | 8 | The voice's volume, 0-255, where 255 is full. |
 | 9-11 | The sequencer's status for this voice, written by MIA. |
-| 12-15 | Unused; write 0. |
+| 12 | The voice, 0-3, that drives this one's sync and ring modulation. |
+| 13-15 | Unused; write 0. |
 
 The frequency is a 16-bit number of sixteenths of a hertz, so the value for
 a pitch is its frequency times 16: 440 Hz, the A above middle C, is 7,040,
@@ -144,6 +147,8 @@ by fixed data.
 | `$07` | Pulse | width | Sets the pulse width. |
 | `$08` | Jump | offset (3) | Goes on reading at the address after this event plus the signed offset. |
 | `$09` | Tie | frequency (2), duration (3) | Changes the pitch without a new attack, if the note is still held. |
+| `$0A` | Modulation | flags, voice | Sets the voice's sync (flags bit 2) and ring modulation (bit 3), sends it through the filter or not (bit 4, `MIA_SEQ_MOD_FILTER`), and names the voice that drives them. The note goes on as it was. |
+| `$0B` | Filter | cutoff (2), resonance, mode | Sets the filter, which all voices share. |
 
 Every number is little-endian. A **duration** is a 24-bit count of sound
 ticks, 24,000 a second, so a quarter of a second is 6,000 ticks, `$001770`.
@@ -278,6 +283,161 @@ the routine above, and gives it back with `MIA_CMD_AUDIO_VOICE_RELEASE`. The
 track does not wait: it comes back where it would have been had it played on,
 starting its next whole note rather than the end of one cut short. These are
 BASIC's `VTAKE` and `VGIVE`.
+
+## The SID's sound
+
+MIA's voices make the sounds of the Commodore 64's SID chip: its four
+waveforms and their combinations, hard sync, ring modulation and a resonant
+filter. BASIC's `WAVE` sets the waveforms; for the rest, a program writes the
+registers, from machine language or with `MPOKE`.
+
+### Waveforms
+
+A voice's waveform byte has one bit per waveform. Bits 4-7 are the SID's,
+in the same bits as its control register, and bit 3 adds a sine:
+
+| Bit | Value | `mia.inc` name | Waveform |
+| --- | --- | --- | --- |
+| 3 | `$08` | `MIA_AUDIO_WAVE_SINE` | Sine. |
+| 4 | `$10` | `MIA_AUDIO_WAVE_TRIANGLE` | Triangle. |
+| 5 | `$20` | `MIA_AUDIO_WAVE_SAW` | Rising sawtooth. |
+| 6 | `$40` | `MIA_AUDIO_WAVE_PULSE` | Pulse: low up to the record's pulse width, high from it to the end of the cycle. |
+| 7 | `$80` | `MIA_AUDIO_WAVE_NOISE` | Noise. |
+
+Two or more bits together sound the bitwise AND of their waveforms, close to
+what the SID does with them: `$50`, pulse and triangle, is a thin, reedy
+tone. 0 is silent. Bits 0-2 must be 0: a value with any of them set makes the
+voice silent too. The noise changes 16 times in each cycle of the voice's
+frequency, as the SID's does: a high setting gives a bright hiss, a low one a
+rumble.
+
+### Sync and ring modulation
+
+Bits 2 and 3 of a voice's control byte let another voice's oscillator shape
+this one's sound:
+
+- **Sync**, `MIA_AUDIO_CONTROL_SYNC`, restarts this voice's waveform each
+  time the other voice starts the second half of its cycle. Tuned above the
+  other voice, this one sounds at the other's pitch with a hard, hollow tone
+  that changes as its own frequency moves.
+- **Ring modulation**, `MIA_AUDIO_CONTROL_RING`, turns the triangle (`$10`)
+  upside down while the other voice is in the second half of its
+  cycle. Two voices at unrelated pitches make metallic, bell-like sounds.
+
+Byte 12 of the record, `MIA_AUDIO_VOICE_MOD_SOURCE`, names the other voice.
+Reset makes it the voice before, as on the SID: voice 0 follows voice 3, 1
+follows 0, 2 follows 1 and 3 follows 2. Every oscillator runs all the time,
+so the other voice needs no gate, and with its volume at 0 it is not heard.
+
+The control byte is written whole, so a program that uses sync or ring sets
+bit 2 or 3 in every control byte it writes for the voice, the gate's
+included. The sequencer, and BASIC's `NOTE` and `GATE`, change only the gate
+and restart bits, so they keep them.
+
+### The filter
+
+One resonant filter, like the SID's, takes the 16 bytes from `$12050`, index
+`$F0`:
+
+| Offset | `mia.inc` name | Holds |
+| --- | --- | --- |
+| 0-1 | `MIA_AUDIO_FILTER_CUTOFF_L`, `_H` | The cutoff frequency in hertz, up to 20,000. |
+| 2 | `MIA_AUDIO_FILTER_RESONANCE` | 0 for none, up to 255 for a strong ring at the cutoff. |
+| 3 | `MIA_AUDIO_FILTER_MODE` | Bit 0 low-pass, bit 1 band-pass, bit 2 high-pass. |
+| 4 | `MIA_AUDIO_FILTER_ROUTE` | Bit *v* sends voice *v* through the filter. |
+| 5-15 | | Unused; write 0. |
+
+A low-pass filter keeps the sound below the cutoff, a high-pass the sound
+above it and a band-pass the sound near it. Modes set together add up, so
+low-pass and high-pass make a notch. Resonance boosts the sound at the
+cutoff; moving the cutoff while a note plays makes the SID's sweeping "wah".
+The routed voices go through the filter after their envelope, volume and
+pan, the others straight to the mix. A routed voice is silent while the mode
+is 0. After a reset no voice is routed.
+
+This routine sets a resonant low-pass filter at 600 Hz and plays a low A on
+voice 0 through it, with the SID's sawtooth:
+
+<!-- example: org=$0280 prg=FILTER.PRG run="BLOAD \"FILTER.PRG\"|SYS $0280|PRINT MPEEK($12053);MPEEK($12054);MPEEK($12015)" -->
+```asm
+.include "clementina.inc"
+
+        lda #MIA_AUDIO_INDEX_FILTER
+        jsr select
+        ldx #0
+filter: lda lowpass,x
+        sta IDXA_PORT
+        inx
+        cpx #5
+        bne filter
+        lda #MIA_AUDIO_INDEX_VOICE0
+        jsr select
+        ldx #0
+voice:  lda bass,x
+        sta IDXA_PORT
+        inx
+        cpx #9
+        bne voice
+        lda #MIA_CMD_AUDIO_ENABLE
+command:
+        sta CMD_TRIGGER
+wait:   lda STATUS_L
+        and #MIA_STAT_CMD_RUNNING
+        bne wait
+        rts
+select: sta IDXA_SELECT         ; window A on index A, at its first byte
+        sta CMD_PARAM1
+        lda #MIA_CMD_RESET_INDEX
+        bra command
+
+lowpass: .word 600              ; cutoff, Hz
+        .byte 192               ; resonance
+        .byte MIA_AUDIO_FILTER_MODE_LOW_PASS
+        .byte %0001             ; voice 0
+bass:   .word 110*16            ; A2, 110 Hz
+        .byte 128
+        .byte $09               ; attack 0, decay 9
+        .byte $80               ; sustain 8, release 0
+        .byte MIA_AUDIO_WAVE_SAW
+        .byte 0                 ; center
+        .byte MIA_AUDIO_CONTROL_GATE | MIA_AUDIO_CONTROL_RESET_PHASE
+        .byte 255
+```
+
+```text
+ 1  1  32
+```
+
+`AUDIO_ENABLE` takes the filter from RAM with the voices. Once sound is on,
+a write to the filter takes effect on the next tick, like a voice's; a
+program sweeps the cutoff by writing bytes 0 and 1 again, a little each
+frame.
+
+### From the SID
+
+A program that already drives a SID, or plays C64 music, can put SID voices
+1-3 on MIA's voices 0-2 and translate each register:
+
+| SID | MIA |
+| --- | --- |
+| Frequency *f* | `FREQ` = *f* × 0.9396 (a PAL C64's clock) or *f* × 0.9753 (NTSC). |
+| Pulse width, 12 bits | `PULSE_WIDTH` = its top 8 bits. |
+| Attack/decay, sustain/release | The same bytes. |
+| Control bits 4-7, the waveforms | `WAVEFORM` = those bits alone: the control byte AND `$F0`. |
+| Control bit 0, the gate | Bit 0. |
+| Control bits 1-2, sync and ring | Bits 2-3. |
+| Control bit 3, test | `FREQ` 0 and bit 1, restart, while it is set. |
+| Cutoff, 11 bits, *n* | About 30 + 5.8 × *n* Hz. |
+| `$D417` bits 4-7, resonance *r* | About 13 × *r*. |
+| `$D417` bits 0-2, filter voices | `ROUTE` bits 0-2. |
+| `$D418` bits 4-6, low, band and high pass | `MODE` bits 0-2. |
+| `$D418` bit 7, voice 3 off | Voice 2's `VOLUME` 0, while it is not routed. |
+| `$D418` bits 0-3, volume | The header's master volume, byte 1. |
+
+On the SID, voice 1's sync and ring come from voice 3, so with the SID's
+voices on MIA's 0-2, voice 0's `MOD_SOURCE` is 2. Real 6581 chips differ
+from one another in their filter, and a tune written for one may want its
+cutoffs adjusted by ear.
 
 ## Where this is in Mapping Clementina
 

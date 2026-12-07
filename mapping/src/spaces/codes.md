@@ -294,9 +294,10 @@ RAM, so inspect the current voice bytes if a transition sounded wrong.
 
 ### 112  `$70`  ERROR_SD_BUSY
 
-An SD or filesystem request was sent while another was still running. Wait
-for `MIA_STAT_SD_BUSY` to clear before changing control-block arguments or
-starting the next request.
+An SD or filesystem request was sent while another was still running. MIA
+dropped it, and the running request finishes with this error too unless it
+fails on its own. Wait for `MIA_STAT_SD_BUSY` to clear before changing
+control-block arguments or starting the next request.
 
 ### 113  `$71`  ERROR_SD_INIT_FAILED
 

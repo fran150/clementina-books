@@ -38,7 +38,7 @@ $0E140-$1007F  Video: 8 background attribute tables
 $10080-$1084F  Video: overlay (the text screen) and its attributes
 $10850-$10D4F  Video: 256 sprites
 $11000-$1107F  Input state and clock snapshot
-$12000-$1204F  Audio: header and 4 voices
+$12000-$1205F  Audio: header, 4 voices and the filter
 $13000-$13BFF  SD and file system buffers
 $14000-$3FFFF  Free for programs (176 KiB)
                (gaps below $14000 are the firmware's)
@@ -48,7 +48,7 @@ $14000-$3FFFF  Free for programs (176 KiB)
 
 ```text
 Index ids     $00-$4F programs   $50-$6F input   $70-$DF video
-              $E0-$E5 SD   $E6-$EF audio   $F0-$FF kernel
+              $E0-$E5 SD   $E6-$F0 audio   $F1-$FF kernel
 CFG fields    $00-$0B window A   $10-$1B window B   $20-$22 clock speed
 Commands      $0x indexes  $1x copies  $30 pause  $4x video  $5x input
               $6x audio  $7x-$8x SD and files

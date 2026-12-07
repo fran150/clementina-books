@@ -1,5 +1,29 @@
 # F
 
+## FILTER
+
+**Statement** · `FILTER cutoff,resonance,mode,voices`
+
+Sets the sound filter, which all the voices share, and which voices go through
+it. The change takes effect at once, also on notes that are sounding.
+
+| Argument | Range | Meaning |
+| --- | --- | --- |
+| *cutoff* | 0-20000 | Where the filter starts cutting, in hertz. |
+| *resonance* | 0-255 | How much it rings at the cutoff. |
+| *mode* | 0-7 | 1 low-pass, 2 band-pass, 4 high-pass, added together; 0 lets nothing through. |
+| *voices* | 0-15 | 1, 2, 4 and 8 for voices 0-3, added together; 0 sends none through it. |
+
+```basic
+10 SNDON: WAVE 0,32: ADSR 0,0,0,15,4: NOTE 0,33
+20 FOR F=200 TO 3000 STEP 50: FILTER F,200,1,1: DELAY 10: NEXT
+30 GATE 0,0
+```
+
+opens up a low sawtooth note as a resonant low-pass filter sweeps over it.
+
+See also: [WAVE](w.md#wave), [Sound](../basic/sound.md#the-sids-sound).
+
 ## FLIPX
 
 **Statement** · `FLIPX enabled`
@@ -192,7 +216,7 @@ PRINT FRE(0)
 ```
 
 ```text
- 23579
+ 23402
 ```
 
 That is the value with no program in memory. The result is a signed 16-bit
@@ -216,7 +240,7 @@ makes slides and vibrato.
 | *hz* | 0-4095 | The pitch in hertz. |
 
 ```basic
-10 SNDON: WAVE 0,1: ADSR 0,0,8,12,6: NOTE 0,48
+10 SNDON: WAVE 0,64: ADSR 0,0,8,12,6: NOTE 0,48
 20 FOR F=262 TO 523 STEP 4: FREQ 0,F: DELAY 10: NEXT
 30 GATE 0,0
 ```

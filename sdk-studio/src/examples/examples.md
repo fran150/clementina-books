@@ -74,6 +74,7 @@ The bootstrap loads the assembly with `BLOAD`, which doesn't run it, and
 then runs the BASIC program. BASIC calls the routine with `SYS`, and the
 routine's `RTS` returns to the statement after it:
 
+<!-- example: skip -->
 ```basic
 200 REM PLAY UNTIL SOMETHING HAPPENS
 210 IF PEEK($0283)=0 THEN POKE $0283,INT(RND(1)*40)+1
@@ -131,6 +132,7 @@ MEMORY {
 
 The bootstrap lowers the top first, before it loads anything:
 
+<!-- example: skip -->
 ```basic
 10 REM MOVE BASIC MEMORY TOP
 20 POKE $3F,$00:POKE $40,$70:CLEAR
@@ -214,6 +216,7 @@ MEMORY {
 The build makes a PRG per bank, and the bootstrap loads each into its bank
 before the shared code:
 
+<!-- example: skip -->
 ```basic
 10 REM MOVE BASIC MEMORY TOP
 20 POKE $3F,$00:POKE $40,$70:CLEAR
@@ -299,6 +302,7 @@ build:
 The tileset goes in CHR bank 2 because banks 0 and 1 hold BASIC's font. The
 bootstrap loads it there before it runs the program:
 
+<!-- example: skip -->
 ```basic
 10 MIALOAD "asset-palette.bin",$00100
 20 MIALOAD "asset-chr-2.bin",$03200
@@ -439,6 +443,7 @@ target:
 
 The bootstrap starts with the speed:
 
+<!-- example: skip -->
 ```basic
 10 REM SET CPU SPEED
 20 POKE $FFE2,$20:POKE $FFE3,$00:POKE $FFE2,$21:POKE $FFE3,$09

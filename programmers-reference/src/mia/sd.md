@@ -30,7 +30,8 @@ sd_wait:
 A command that would take long, loading a big file, runs in pieces of 512
 bytes, and the 6502 can do other things meanwhile. It must not start another
 SD command until the bit clears: MIA refuses it with error `$70`,
-`ERROR_SD_BUSY`. Instead of polling, a program can enable `IRQ_SD_DONE` and
+`ERROR_SD_BUSY`, and the command that is running then finishes with the same
+error unless it fails on its own. Instead of polling, a program can enable `IRQ_SD_DONE` and
 `IRQ_SD_ERROR`, bits 11 and 12 of the interrupt mask.
 
 ## The SD area of MIA RAM

@@ -140,13 +140,6 @@ doesn't protect any region, and choosing a safe place is the programmer's job.
   BASIC: anything from `$1600` up. Below `$1600` is the kernel, which holds
   the loader itself, so a load there crashes in the middle of the copy.
 
-## A known problem
-
-`INPUT` misreads its buffer, and asks `??` again, when the program text
-starts somewhere in about `$39FE-$3AC0`. The cause is not found yet. `TXTTAB`
-is far above that range today, so it only matters if the image ever shrinks
-that much.
-
 ## Address entries for this build
 
 The content of the workspace moves as BASIC lines and variables change.

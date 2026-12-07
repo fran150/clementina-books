@@ -68,6 +68,7 @@ The emulator's terminal shows its debugger; the video client's window shows
 Clementina's screen, with BASIC's `READY.` prompt. Click the window so it
 gets your keys, and type:
 
+<!-- example: skip -->
 ```basic
 RUN "BOOT.BAS"
 ```
@@ -99,6 +100,7 @@ folder you just mounted in the emulator. To run it on hardware, copy its
 To see what happens when you type `RUN "BOOT.BAS"`, read its text version at
 `build/boot.cbas`:
 
+<!-- example: skip -->
 ```basic
 10 REM MOVE BASIC MEMORY TOP
 20 POKE $3F,$00:POKE $40,$70:CLEAR
@@ -666,6 +668,7 @@ go down when you miss.
 
 Replace line 400 and add the rest:
 
+<!-- example: skip -->
 ```basic
 270 IF C>0 AND SC/10=INT(SC/10) AND PEEK($0284)>6 THEN POKE $0284,PEEK($0284)-3
 400 REM GAME OVER

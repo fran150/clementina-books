@@ -8,7 +8,7 @@ programs.
 
 The four blocks of the previous chapters fill most of it: video, input,
 audio and SD. The gaps between them (`$10D50-$10FFF`, `$11080-$11FFF`,
-`$12050-$12FFF` and `$13C00-$13FFF`) are the firmware's too, kept so new
+`$12060-$12FFF` and `$13C00-$13FFF`) are the firmware's too, kept so new
 firmware state can go there without moving anything programs use. Programs
 write below `$14000` only through the documented video, input, audio and SD
 layouts.
@@ -66,14 +66,15 @@ This gap leaves room for input state to grow without moving the audio
 block. No current user allocator owns it. Use `$14000-$3FFFF` for data
 that must remain valid across firmware revisions.
 
-### 73728–73807　　$12000–$1204F　　Audio
+### 73728–73823　　$12000–$1205F　　Audio
 
-The audio header and four 16-byte voice records live here. Writing their
+The audio header, four 16-byte voice records and the 16-byte filter block
+live here. Writing their
 documented controls changes MIA's sound engine; the sequencer can also
 update voice fields while playing tracks. [Audio registers](audio.md)
 explains each field and the shared record layout.
 
-### 73808–77823　　$12050–$12FFF　　Firmware reserved
+### 73824–77823　　$12060–$12FFF　　Firmware reserved
 
 This unassigned area separates audio from SD and file-system state. It
 remains MIA-owned so future audio firmware can expand its state without

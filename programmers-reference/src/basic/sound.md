@@ -8,8 +8,8 @@ background while the program carries on.
 
 There are four **voices**, numbered 0-3. Each one has:
 
-- a **waveform**: `WAVE v,w` with 0 sine, 1 pulse, 2 sawtooth, 3 triangle or
-  4 noise;
+- a **waveform**: `WAVE v,w` with 8 sine, 16 triangle, 32 sawtooth, 64 pulse
+  or 128 noise, or several added together;
 - a **pitch**: `NOTE v,n` as a semitone number, or `FREQ v,hz` in hertz
   (0-4095);
 - an **envelope**: `ADSR v,a,d,s,r`, each 0-15;
@@ -53,7 +53,7 @@ A beep, middle C for a quarter of a second:
 
 ```basic
 10 SNDON
-20 WAVE 0,1: ADSR 0,0,8,12,6
+20 WAVE 0,64: ADSR 0,0,8,12,6
 30 NOTE 0,48
 40 DELAY 250
 50 GATE 0,0
@@ -67,9 +67,9 @@ A noise drum, and a chord on three voices panned apart:
 
 ```basic
 10 SNDON
-20 WAVE 3,4: FREQ 3,800: ADSR 3,0,2,0,3
+20 WAVE 3,128: FREQ 3,50: ADSR 3,0,2,0,3
 30 GATE 3,1: DELAY 30: GATE 3,0
-40 FOR V=0 TO 2: WAVE V,2: ADSR V,2,6,10,8: PAN V,(V-1)*50: NEXT
+40 FOR V=0 TO 2: WAVE V,32: ADSR V,2,6,10,8: PAN V,(V-1)*50: NEXT
 50 NOTE 0,48: NOTE 1,52: NOTE 2,55
 60 DELAY 1000
 70 FOR V=0 TO 2: GATE V,0: NEXT
@@ -88,9 +88,9 @@ not spend any time on it. The program can draw, read keys and even wait in
 
 ```basic
 10 SNDON
-20 WAVE 0,1: ADSR 0,0,8,12,7
+20 WAVE 0,64: ADSR 0,0,8,12,7
 30 TRACK 0,"T120 L8 O4 C D E F | G4 G4 A A A A G2 F F F F E2"
-40 WAVE 1,3: ADSR 1,0,6,10,6
+40 WAVE 1,16: ADSR 1,0,6,10,6
 50 TRACK 1,"T120 L4 O2 C G | C G C G C G"
 60 BAND 1
 ```
@@ -112,7 +112,7 @@ upper or lower case, and spaces and commas are ignored.
 | `.` | After a length, adds half of it again. |
 | `T n` | Tempo, 1-255 quarter notes a minute. |
 | `V n` | Voice volume 0-15 from here on. |
-| `W n` | Waveform 0-4 from here on. |
+| `W n` | Waveform from here on, the same numbers as `WAVE`. |
 | `&` | Tie: the next note continues this one without a new attack. |
 | `\|` | Loop point: what follows repeats forever; what comes before plays once. |
 
@@ -135,9 +135,9 @@ for a moment, and the bass line comes back in time:
 <!-- example: with=previous -->
 ```basic
 100 VTAKE 1
-110 WAVE 1,4: ADSR 1,0,2,0,3: NOTE 1,24
+110 WAVE 1,128: ADSR 1,0,2,0,3: NOTE 1,0
 120 DELAY 300
-130 VGIVE 1: WAVE 1,3: ADSR 1,0,6,10,6
+130 VGIVE 1: WAVE 1,16: ADSR 1,0,6,10,6
 ```
 
 `CUE` lets a program act at a point in the music. It keeps counting through
@@ -158,3 +158,51 @@ A track is stored in MIA's memory, by default at `$14000 + v*$1000` for voice
 *v*. `TRACK v,s$,address` puts it elsewhere. How the sequencer's code looks
 and how machine code can write it directly is in Part III,
 [Sound](../mia/sound.md).
+
+## The SID's sound
+
+`WAVE`'s numbers are the Commodore 64 SID's own waveform bits, 16 triangle,
+32 sawtooth, 64 pulse and 128 noise, with 8 for a sine. Several added
+together sound combined, as on the SID: `WAVE 0,80` gives voice 0 pulse and
+triangle at once, a thin, reedy tone.
+
+MIA also has the SID's resonant filter, hard sync and ring modulation.
+
+`FILTER cutoff,resonance,mode,voices` sets the filter: the cutoff in hertz,
+the resonance, 0-255, the mode, 1 for low-pass, 2 band-pass and 4 high-pass,
+added together, and a bit for each voice that goes through it, 1 for voice 0
+up to 8 for voice 3. This bass note opens up as a resonant low-pass filter
+sweeps over the sawtooth:
+
+```basic
+10 SNDON: ADSR 0,0,0,15,4: WAVE 0,32
+20 NOTE 0,33
+30 FOR F=200 TO 3000 STEP 50
+40 FILTER F,200,1,1
+50 DELAY 10
+60 NEXT
+70 GATE 0,0
+```
+
+No statement sets sync and ring modulation: a program writes them with
+`MPOKE` into the sound registers in MIA memory. Voice *v*'s registers start at
+`$12010 + 16*v`; its control byte is the eighth, so voice 0's is `$12017`.
+Part III, [Sound](../mia/sound.md#the-sids-sound), describes every register.
+
+Sync and ring modulation take a second voice's oscillator: the voice before,
+so voice 1 for voice 2. That voice does not have to be heard: it runs at its
+frequency even with its volume at 0 and no note. Ring modulation, 8 in the
+control byte, turns a triangle metallic; sync, 4, restarts the voice's wave
+with the other one's.
+
+Set the bit once with `MPOKE` into the voice's control byte, and play notes
+as usual: `NOTE` and `GATE` change only the gate, so the voice keeps sync and
+ring modulation until the bit is cleared. A ring-modulated bell on voice 2:
+
+```basic
+10 SNDON: VOL 1,0: FREQ 1,1123
+20 WAVE 2,16: ADSR 2,0,10,0,10: MPOKE $12037,8
+30 NOTE 2,57
+40 DELAY 1500
+50 GATE 2,0
+```

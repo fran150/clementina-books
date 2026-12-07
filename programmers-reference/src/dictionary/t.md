@@ -137,7 +137,7 @@ carries on. The music text is MML, the language of MSX BASIC's `PLAY`.
 | `L n` | The default length, 1-64: `L4` is a quarter note. |
 | `T n` | Tempo, 1-255 quarter notes a minute. |
 | `V n` | Voice volume 0-15. |
-| `W n` | Waveform 0-4. |
+| `W n` | Waveform, the same numbers as `WAVE`. |
 | `&` | Tie the next note to this one. |
 | `\|` | Loop point: what follows repeats forever. |
 
@@ -147,7 +147,7 @@ Every track starts at `O4 T120 L4`. A letter that is not part of MML gives
 never leaves a note sounding.
 
 ```basic
-10 SNDON: WAVE 0,1: ADSR 0,0,8,12,7
+10 SNDON: WAVE 0,64: ADSR 0,0,8,12,7
 20 TRACK 0,"T120 L8 O4 C D E F | G4 G4 A A A A G2"
 30 BAND 1
 ```
