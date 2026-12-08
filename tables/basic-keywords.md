@@ -127,6 +127,7 @@
 | `BANK` | statement | `BANK bank` | Picks the bank that BLOAD, BRUN, BSAVE, PEEK, POKE and SYS use at $8000-$BFFF; each maps it only while it works there, then maps bank 0 back. |
 | `BRUN` | statement | `BRUN path[,run]` | Loads a PRG file at its header address and jumps to it, with the BANK bank mapped; it never returns to BASIC. |
 | `FILTER` | statement | `FILTER cutoff,resonance,mode,voices` | Sets the sound filter: its cutoff, resonance and mode, and which voices go through it. |
+| `MOD` | statement | `MOD voice,modulation[,source]` | Sets a voice's hard sync and ring modulation by another voice, and whether it goes through the filter; a sounding note carries on. |
 | `NTREAD` | statement | `NTREAD table,cell,count` | Copies count tile bytes from the current DATA position into a background nametable, starting at cell. |
 | `NTLOAD` | statement | `NTLOAD path,table[,cell]` | Loads a whole file into a background table's nametable, starting at cell. |
 | `NTSAVE` | statement | `NTSAVE path,table[,cell[,count]]` | Saves count bytes of a background table's nametable, or the rest of the table, starting at cell, to a file. |

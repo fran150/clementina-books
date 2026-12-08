@@ -127,6 +127,7 @@
 | `BANK` | $FF $AB | 255 171 |
 | `BRUN` | $FF $AC | 255 172 |
 | `FILTER` | $FF $AD | 255 173 |
+| `MOD` | $FF $AE | 255 174 |
 | `NTREAD` | $FC $80 | 252 128 |
 | `NTLOAD` | $FC $81 | 252 129 |
 | `NTSAVE` | $FC $82 | 252 130 |

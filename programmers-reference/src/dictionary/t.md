@@ -138,6 +138,8 @@ carries on. The music text is MML, the language of MSX BASIC's `PLAY`.
 | `T n` | Tempo, 1-255 quarter notes a minute. |
 | `V n` | Voice volume 0-15. |
 | `W n` | Waveform, the same numbers as `WAVE`. |
+| `M m[,s]` | Modulation, the same numbers as `MOD`. |
+| `Y c[,r[,m]]` | The filter's cutoff, resonance and mode, as in `FILTER`. |
 | `&` | Tie the next note to this one. |
 | `\|` | Loop point: what follows repeats forever. |
 

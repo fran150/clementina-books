@@ -171,6 +171,33 @@ LEVELS/
 See also: [CD](c.md#cd), [RMDIR](r.md#rmdir), [DIR](d.md#dir),
 [Files and the SD card](../basic/files.md).
 
+## MOD
+
+**Statement** · `MOD voice,modulation[,source]`
+
+Lets another voice, *source*, shape *voice*'s sound, and sends *voice*
+through the filter or not. A note that is sounding carries on with the
+change, and `NOTE` and `GATE` keep it until the next `MOD` or `SNDCLR`.
+
+| Argument | Range | Meaning |
+| --- | --- | --- |
+| *voice* | 0-3 | The voice. |
+| *modulation* | 0-28 | 4 hard sync, 8 ring modulation, 16 through the filter, added together; 0 for none. Other values give `?ILLEGAL QUANTITY ERROR`. |
+| *source* | 0-3 | The voice whose oscillator drives the sync and ring modulation. If left out, the voice before: voice 3 for voice 0. |
+
+```basic
+10 SNDON: FREQ 0,110: WAVE 1,32: ADSR 1,0,0,15,4
+20 MOD 1,4,0: NOTE 1,33
+30 FOR F=110 TO 1100 STEP 10: FREQ 1,F: DELAY 10: NEXT
+40 GATE 1,0
+```
+
+sweeps a sawtooth hard-synced to voice 0: the pitch stays at 110 hertz while
+the tone changes.
+
+See also: [FILTER](f.md#filter), [WAVE](w.md#wave),
+[Sound](../basic/sound.md#the-sids-sound).
+
 ## MON
 
 **Statement** · `MON`

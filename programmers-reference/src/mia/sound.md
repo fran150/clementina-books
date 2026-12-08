@@ -288,8 +288,8 @@ BASIC's `VTAKE` and `VGIVE`.
 
 MIA's voices make the sounds of the Commodore 64's SID chip: its four
 waveforms and their combinations, hard sync, ring modulation and a resonant
-filter. BASIC's `WAVE` sets the waveforms; for the rest, a program writes the
-registers, from machine language or with `MPOKE`.
+filter. BASIC's `WAVE`, `FILTER` and `MOD` set them; machine language writes
+the registers.
 
 ### Waveforms
 

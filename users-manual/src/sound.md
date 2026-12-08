@@ -89,8 +89,8 @@ Other voice settings:
 
 MIA can also sound like the Commodore 64's SID chip in other ways: a filter
 that sweeps over a voice, set with `FILTER`, and voices that sync to or
-ring-modulate each other, set with `MPOKE` into MIA's sound registers. The
-*Programmer's Reference Guide* shows how.
+ring-modulate each other, set with `MOD`. The *Programmer's Reference Guide*
+shows how.
 
 ## Music that plays by itself
 

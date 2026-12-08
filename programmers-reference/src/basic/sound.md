@@ -100,7 +100,8 @@ the track itself only plays notes and rests, and can change the waveform and
 volume.
 
 The music text is **MML**, the language of MSX BASIC's `PLAY`. Letters can be
-upper or lower case, and spaces and commas are ignored.
+upper or lower case, and spaces and commas are ignored, except between the
+numbers of `M` and `Y`.
 
 | Text | Meaning |
 | --- | --- |
@@ -113,6 +114,8 @@ upper or lower case, and spaces and commas are ignored.
 | `T n` | Tempo, 1-255 quarter notes a minute. |
 | `V n` | Voice volume 0-15 from here on. |
 | `W n` | Waveform from here on, the same numbers as `WAVE`. |
+| `M m[,s]` | Modulation from here on, the same numbers as `MOD`. Without *s*, the voice before. |
+| `Y c[,r[,m]]` | The filter from here on: cutoff, resonance and mode, as in `FILTER`. Without *r* or *m*, the last `Y`'s; at first 0 and low-pass. |
 | `&` | Tie: the next note continues this one without a new attack. |
 | `\|` | Loop point: what follows repeats forever; what comes before plays once. |
 
@@ -184,25 +187,36 @@ sweeps over the sawtooth:
 70 GATE 0,0
 ```
 
-No statement sets sync and ring modulation: a program writes them with
-`MPOKE` into the sound registers in MIA memory. Voice *v*'s registers start at
-`$12010 + 16*v`; its control byte is the eighth, so voice 0's is `$12017`.
-Part III, [Sound](../mia/sound.md#the-sids-sound), describes every register.
+`MOD voice,modulation[,source]` sets a voice's sync and ring modulation and
+whether it goes through the filter: 4 for sync, 8 for ring modulation and 16
+for the filter, added together, or 0 for none.
 
-Sync and ring modulation take a second voice's oscillator: the voice before,
-so voice 1 for voice 2. That voice does not have to be heard: it runs at its
-frequency even with its volume at 0 and no note. Ring modulation, 8 in the
-control byte, turns a triangle metallic; sync, 4, restarts the voice's wave
-with the other one's.
+Sync and ring modulation take a second voice's oscillator, *source*. Left
+out, it is the voice before, so voice 1 for voice 2 and voice 3 for voice 0.
+That voice does not have to be heard: it runs at its frequency even with its
+volume at 0 and no note. Ring modulation turns a triangle metallic; sync
+restarts the voice's wave with the other one's.
 
-Set the bit once with `MPOKE` into the voice's control byte, and play notes
-as usual: `NOTE` and `GATE` change only the gate, so the voice keeps sync and
-ring modulation until the bit is cleared. A ring-modulated bell on voice 2:
+`MOD` does not restart a note, and `NOTE` and `GATE` change only the gate, so
+the voice keeps its modulation until the next `MOD` or `SNDCLR`. A
+ring-modulated bell on voice 2:
 
 ```basic
 10 SNDON: VOL 1,0: FREQ 1,1123
-20 WAVE 2,16: ADSR 2,0,10,0,10: MPOKE $12037,8
+20 WAVE 2,16: ADSR 2,0,10,0,10: MOD 2,8
 30 NOTE 2,57
 40 DELAY 1500
 50 GATE 2,0
 ```
+
+In a track, `M` and `Y` do the same at their place in the music. This bass
+line opens its filter a step every two notes:
+
+```basic
+10 SNDON: WAVE 0,32: ADSR 0,0,6,10,4
+20 TRACK 0,"T120 L8 O2 M16 Y300,180 C C Y800 C C Y2000 C C Y5000 C C"
+30 BAND 1
+```
+
+Part III, [Sound](../mia/sound.md#the-sids-sound), describes the registers
+behind them.

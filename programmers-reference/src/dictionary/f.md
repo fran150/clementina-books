@@ -216,7 +216,7 @@ PRINT FRE(0)
 ```
 
 ```text
- 23402
+ 22991
 ```
 
 That is the value with no program in memory. The result is a signed 16-bit
