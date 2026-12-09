@@ -55,14 +55,14 @@ particular release:
 
 ```sh
 clementina install emulator video-client
-clementina install emulator@0.4.0-alpha.1
+clementina install emulator@0.4.0-alpha.2
 ```
 
 To install a particular version of the `clementina` command itself, pass
 it to the script:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fran150/clementina-sdk/main/install.sh | sh -s -- --version 0.3.0-alpha.2
+curl -fsSL https://raw.githubusercontent.com/fran150/clementina-sdk/main/install.sh | sh -s -- --version 0.3.0-alpha.5
 ```
 
 ## The VS Code extension
@@ -71,7 +71,7 @@ Download `clementina-<version>.vsix` from the [SDK's releases
 page](https://github.com/fran150/clementina-sdk/releases) and install it:
 
 ```sh
-code --install-extension clementina-0.3.0-alpha.4.vsix
+code --install-extension clementina-0.3.0-alpha.5.vsix
 ```
 
 or use **Extensions: Install from VSIX…** in VS Code's command palette. It
@@ -120,11 +120,11 @@ clementina doctor
 ```
 
 ```text
-clementina 0.3.0-alpha.4
+clementina 0.3.0-alpha.5
 ca65: ready, /Users/you/.clementina/bin/ca65 (ca65 V2.19)
 ld65: ready, /Users/you/.clementina/bin/ld65 (ld65 V2.19)
 ar65: ready, /Users/you/.clementina/bin/ar65 (ar65 V2.19)
-emulator: ready, /Users/you/.clementina/bin/clementina-automation (clementina-automation v0.4.0-alpha.1 (commit abc1234))
+emulator: ready, /Users/you/.clementina/bin/clementina-automation (clementina-automation v0.4.0-alpha.2 (commit abc1234))
 ```
 
 A missing tool is a warning, and `doctor` still succeeds, because a BASIC

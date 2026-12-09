@@ -45,11 +45,12 @@ passes the arguments and calls the routine:
 | 7 | `CL_ERR_AUDIO` | MIA's audio is an older layout; update its firmware. |
 
 The routines use 42 bytes of zero page for arguments and scratch space.
-They also use MIA index descriptors `$40` and `$41`, both index windows,
-`CFG_SELECT` and the command registers. A call leaves these changed.
+They also use MIA index descriptors `$40`-`$44` (`$40`-`$41` for copies and
+loads, `$42` for the sprite stream, `$43`-`$44` for text), both index
+windows, `CFG_SELECT` and the command registers. A call leaves these changed.
 
-If your code also drives MIA directly, use other descriptors and restore
-your index-window settings after a library call.
+If your code also drives MIA directly, use descriptors `$00`-`$3F` or
+`$45`-`$4F`, and restore your index-window settings after a library call.
 
 Before sending a command to MIA, each routine waits for MIA's previous
 command and any copy still running. A routine that starts a copy returns

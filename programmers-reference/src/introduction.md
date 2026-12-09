@@ -18,7 +18,7 @@ The book has three parts:
 - **Part I, BASIC**, covers Clementina BASIC: how programs are written, how
   numbers and strings work, and one chapter for each kind of thing a program
   does (text, graphics, sound, input, files, MIA memory, time). Then comes the
-  BASIC dictionary, every one of the 183 keywords in alphabetical order, and
+  BASIC dictionary, every one of the 185 keywords in alphabetical order, and
   the error messages.
 - **Part II, Machine language**, introduces the 65C02, lists its instruction
   set, documents the kernel's 26 entry points, and shows how machine code
