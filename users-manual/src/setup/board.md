@@ -15,8 +15,8 @@ two modules:
   edge;
 - the **microSD breakout** on the left edge, card slot facing out.
 
-The *Hardware & MIA Technical Reference* lists every part and how to build
-the board from scratch.
+*Building Clementina* lists every part and builds the machine one checked
+stage at a time.
 
 ## 2. Put MIA's firmware on the Pico
 

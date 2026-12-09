@@ -42,7 +42,7 @@ sheet.
 
 The **user port** is a 20-pin header at the edge of the board. It carries
 port B (PB0-PB7), CA1, CA2, CB1, CB2, the reset line, 3.3 V, 5 V and ground;
-the pin numbers are in the *Hardware & MIA Technical Reference*. The pins
+the pin numbers are in *Building Clementina*, Appendix C. The pins
 work at 3.3 V: never connect 5 V to one, and drive LEDs through a resistor.
 
 Port B starts as eight inputs. A program makes bits outputs by setting them

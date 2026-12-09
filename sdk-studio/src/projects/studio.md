@@ -62,9 +62,10 @@ recover the unsaved work the next time it starts.
 
 ## The layout
 
-The tabs along the top open the editors: Palettes, Tilesets, Overlays,
-Backgrounds, Shapes, Animations, Sounds and Music. Ctrl/Cmd+1 to 9 switch
-between tabs.
+The tabs along the top open the editors: Palettes, Drawings, Tile banks,
+Shapes, Animations, Backgrounds, Overlays, Sounds, Music and Builder.
+Ctrl/Cmd+1 to 8 open the first eight and Ctrl/Cmd+9 the last, Builder; Music
+has no number.
 
 Beside them, the **Config picker** chooses the palette config used for
 preview. Switching it recolors the previews without changing the project.
@@ -106,8 +107,9 @@ Painting tools have the same letter in every editor:
 | R | rectangle |
 | S | select |
 | H | pan |
-| L | line (tilesets, sounds) |
-| O | ellipse (tilesets) |
+| L | line (drawings, sounds) |
+| O | ellipse (drawings) |
+| M | move the reference image (drawings) |
 | V | select and move (shapes) |
 
 With a painting tool, the right button paints color 0, which erases. With
@@ -136,37 +138,52 @@ replace it in those banks. You can also leave the banks empty.
 Make one config for every palette RAM layout the game loads, and pick the
 one to preview with in the Config picker.
 
-## Tilesets
+## Drawings
 
-The editor shows a 16×16 map of the tileset's tiles. Select part of the map
-to edit it on a zoomable pixel canvas. The color picker shows palette RAM
-as the active config arranges it.
+All the art is drawn here: pictures of any size up to the screen, with
+frames for a character's poses, drawn pixel by pixel in any palette bank.
+The 8×8 tile lines show as a guide, and reuse marks (T) show the cells that
+are the same tile, mirrored or not. The frames run along the bottom; add,
+duplicate, reorder and delete them there, and step through them with , and .
 
-When you paint, Studio records the selected color's palette bank on the
-tile. That becomes the tile's default bank when you place it. A 1 bpp
-tileset has three pages, selected with the plane picker, and offers only
-colors 0 and 1.
+The tools are select, pencil, eraser, fill, line, rectangle and ellipse
+(Shift draws a square or a circle) and pick color (I, or Alt+click with any
+tool). Right-drag erases. Shift+H and Shift+V flip the selection and Shift+R
+rotates it; Shift+arrows move the whole frame a pixel.
 
-The **Objects** list holds named selections of tiles (a 2×2 tree, a 4×4
-house), the tileset's compositions. The background and overlay editors list
-them too, to pick the whole group as one stamp.
+- **Reference image**: a PNG, GIF, JPEG or WebP to draw over, a frame each;
+  the Move reference tool (M) and the panel place and size it. A GIF can
+  give each following frame its next frame.
+- **Pose**: a sketch layer under the art (P switches to it; 1, 2 and 3 pick
+  the front, center and back depth) for planning a character's poses. It is
+  never packed.
+- **Size and tile lines**: the drawing's size, and where the tile lines start.
+- **Tiles**: the tile bank the drawing packs into, and whether its frames
+  stay in blocks of tiles: frame *f*'s cells, in reading order, are one run
+  of tiles after the frames before it, from a first tile you choose, for a
+  game that copies a frame's tiles into place in one piece.
 
-### Importing artwork
+A drawing used as a sprite (**Use as a sprite** in its Sprite panel) also
+carries its origin, collision boxes and named animations, such as `1-4, R2
+mirrored, 4:30 held 30 ticks`. Studio makes a shape for every frame
+(`bear_1`, `bear_2`…) and an animation for every sequence from the packed
+tiles each time it packs; they show in the Shapes and Animations editors but
+change only through the drawing. A map object whose type names a sprite
+(`icicle` shows `icicle_1`) shows it on the map.
 
-**Import image** brings a PNG, BMP or GIF (up to 20 MB) into the tileset:
+## Tile banks
 
-1. **Crop** the part of the image to use, and optionally resize it (nearest
-   neighbor, up to 128×128 pixels).
-2. **Colors**: match the image's colors to the existing palettes, or create
-   palettes where none fits. Pixels below the alpha cutoff become color 0.
-3. **Place at tile**: the column and row of the tileset where the image's
-   top-left tile goes, and whether to make an Object of it.
+What the machine loads, made from the drawings. Each bank lists its 256
+tiles and, on the right, the drawings that pack into it: tick a drawing to
+pack it into this bank (a drawing packs into one bank). Hover a tile to see
+which drawings use it; click it to open the drawing.
 
-The dialog previews the source, the converted image and its destination in
-the tileset. It changes nothing until you choose **Import image**.
-
-Raw tile data (`.CHR`, `.BIN` or `.PRG` files of CHR bytes) imports into a
-new tileset.
+Studio packs every bank whenever the project is saved or built. A cell that
+matches a tile already packed reuses it, and tile 0 stays blank. Each cell
+keeps the tile it packed to, so an edited cell keeps its number, and the
+shapes, maps and stamps using it show the change. Which drawings share a
+bank is your call: what is on screen together comes from the banks loaded
+together.
 
 ## Overlays
 
@@ -187,6 +204,22 @@ outlines do not block painting.
 Like the overlay editor, on a map of any size. **Resize** keeps the cells
 anchored at the top left.
 
+A map also has its game layers ([The asset model](asset-model.md#backgrounds)),
+each with a tool:
+
+- **Stamp**: places the stamp picked in the Stamps panel, its cells and its
+  collision boxes. To make a stamp, select cells with Select (S) and make
+  them a stamp in the Stamps panel; it takes the boxes inside them.
+- **Collision box**: drag over cells. The box takes the hit type set in the
+  **Map layers** panel.
+- **Object**: click the cell above where the object stands; it takes the
+  type set in Map layers. The panel sets its exact pixels and the value the
+  game reads.
+- **Region**: drag out a named rectangle: a room, camera bounds, a goal.
+
+The Map layers panel lists everything on the map and edits the selected
+item.
+
 Two rectangles over the map preview the hardware, each with its own handle:
 
 - **White**: the plane of the chosen `BGMODE`, what would be loaded into the
@@ -204,9 +237,11 @@ background.
 
 ## Shapes
 
-Create a shape and choose its tileset. Pick tiles from the map, then place
-them around the origin with the Place tiles tool. Drag sprites to move them,
-or use the arrow keys to nudge them one pixel.
+A sprite drawing makes its own shapes. To build one by hand, create a shape
+and choose its tileset. Pick tiles from the map, then place them around the
+origin with the Place tiles tool. Drag sprites to move them, or use the
+arrow keys to nudge them one pixel. The **Hitboxes** panel holds up to
+eight boxes, in pixels from the origin, each with a hit type.
 
 The right rail flips and reorders selected sprites. You can move them one
 OAM record at a time or send them to the front or back. Later sprites in
@@ -218,7 +253,8 @@ numbers and show those tiles of the new tileset.
 
 ## Animations
 
-Select shapes in the library with Ctrl/Cmd-click or Shift-click, then append
+A sprite drawing makes its own animations. To build one by hand, select
+shapes in the library with Ctrl/Cmd-click or Shift-click, then append
 them as frames. The editor offers only shapes on the animation's tileset.
 
 Drag frames in the strip to reorder them, or use Alt+←/→. The Frame panel
@@ -268,6 +304,11 @@ L makes notes legato. Click an instrument to assign it to selected notes.
 The ruler sets where playing and pasting start. Right-click it to play from
 that position or set the loop.
 
+The **cutoff lane** under the roll sweeps the song's filter as it plays:
+click to add a point, drag to move it, right-click to remove it. The cutoff
+holds the filter's own value until the first point, glides from point to
+point, and holds the last.
+
 The **Song** panel holds the tempo, steps per beat, meter, length, loop, the
 filter (cutoff in Hz, resonance and low-, band- and high-pass) and pan for
 each voice. It also shows how much MIA RAM each voice's track uses.
@@ -289,6 +330,20 @@ Click the piano roll's keyboard to hear the instrument, its start frames and
 the song's filter included.
 
 Space plays and stops when tapped, and pans while held.
+
+## Assist: an AI agent on the project
+
+While a project is open, Studio serves it to an AI agent you run, such as
+Claude Code, Claude Desktop or any MCP client. The **Assist** drawer
+(Ctrl/Cmd+Alt+A, or the pencil button at the top right) shows the address,
+the token and the command that adds Studio to Claude Code.
+
+The agent reads and changes every asset on the open project, live: each
+change shows at once and is one undo step, named with the agent's own
+summary, with a banner offering Undo. Before a change lands, Studio checks
+the whole project with the SDK's rules, so the agent can't leave anything
+Studio couldn't save. Tiles come only from drawings, and a shape you lock
+in the drawer stays as it is.
 
 ## How faithful the previews are
 

@@ -27,3 +27,11 @@ console (stage 1), the button and the card (stage 2), `Mode: Normal`
 (stage 5), and the memory, VIA and bank tests of stages 6 to 8. The NOP test
 of stage 4 has no place on the PCB, because `MIACS` is wired straight to the
 Pico there.
+
+## The PCB's headers
+
+The headers' pins, from the same netlist as the pin tables. Each header has
+two rows: odd pins in one, even pins in the other.
+
+{{#include ../../generated/pins.md:J1}}
+{{#include ../../generated/pins.md:J3}}

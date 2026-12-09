@@ -91,9 +91,8 @@ every error and what usually causes it. The most common ones:
 
 ## The machine seems stuck
 
-1. Press `Ctrl+C`. That stops any BASIC program, except one waiting in
-   `GET` or `INPUT`, which takes `Ctrl+C` as typing; for `INPUT`, press
-   RETURN on an empty line instead.
+1. Press `Ctrl+C`. That stops any BASIC program, also one waiting for you
+   to type in `GET` or `INPUT`.
 2. If nothing answers, the machine may be running machine code, or MIA may
    have paused it. On the board's USB console, `exec status` says whether
    the processor's clock is running, and `exec resume` restarts a paused

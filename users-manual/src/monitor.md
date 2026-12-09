@@ -97,10 +97,10 @@ prompt comes back.
 WozMon is older than the Backspace key: Backspace doesn't remove a
 character from what WozMon reads, even though it vanishes from the screen.
 To fix a mistake, press ESC, which abandons the line (WozMon prints `\`),
-and type it again. The Apple-1 way also works: `_` rubs out the last
-character, although the screen still shows it.
+and type it again. The Apple-1 way also works: `_` or Delete rubs out
+the last character, although the screen still shows it.
 
-Upper and lowercase are the same: `q` quits too.
+Upper and lowercase are the same: WozMon shows what you type in capitals.
 
 ## MIA's monitor
 

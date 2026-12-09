@@ -170,9 +170,8 @@ MIA owns the value.
 
 ### 1–3　　$00001–$00003　　Local reserved
 
-Three unused bytes in the local-control page. They currently read as zero
-and are not included in client updates. Programs should leave them alone
-so future firmware can add diagnostics without moving the video layout.
+Three reserved bytes in the local-control page. They read as zero, are not
+included in client updates, and programs should leave them alone.
 
 ### 4–7　　$00004–$00007　　FRAME_ID
 

@@ -25,7 +25,7 @@ screen, the sound, the keyboard, mouse and gamepads, and the SD card.
 | Language | Clementina BASIC: Microsoft BASIC with more than 100 extra keywords for graphics, sound, input and files |
 | Monitor | WozMon, for looking at memory and running machine code |
 
-When BASIC starts it has about 23,500 bytes free for your program and its
+When BASIC starts it has about 23,000 bytes free for your program and its
 variables. Graphics and music live in MIA's own memory, so they don't take
 from that.
 
@@ -59,11 +59,7 @@ right way up:
   projects.
 - **The expansion headers** run along the bottom edge, for add-on cards.
 
-[Connectors at a glance](appendix/connectors.md) lists every connector. The
-*Hardware & MIA Technical Reference* has the pinouts and the schematic.
-
-> **Planned for a later board.** Rev 1 has no screen or keyboard connector,
-> and the Pico's USB port is its power input. A later board is planned with
-> a separate power input, so a USB keyboard can plug into the Pico, and with
-> local video output (likely from a second Pico). Nothing in this manual
-> depends on either.
+[Connectors at a glance](appendix/connectors.md) lists every connector.
+The board has no screen or keyboard connector: the picture and the keyboard
+travel over Wi-Fi through the video client, and the Pico's USB port is the
+board's power input.

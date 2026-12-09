@@ -17,7 +17,7 @@ owners will feel at home.
 | Delete | Delete the character under the cursor; the rest of the line closes up. |
 | Insert (`Ctrl+I` in the video client) | Open a space at the cursor, to type something in the middle of a line. |
 | `Ctrl+L` | Clear the screen and move the cursor home. |
-| `Ctrl+C` | Stop a running program. |
+| `Ctrl+C` | Stop a running program. At the `READY.` prompt, drop the line you are typing. |
 | ESC | Start a style command (below). |
 
 `CLS` in BASIC also clears the screen.

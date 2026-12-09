@@ -172,8 +172,8 @@ the new one, which gives the movement since then as a signed byte:
 ```
 
 The program must read often enough that the mouse cannot move more than 127
-counts between two reads. BASIC's `MOUSE` keeps a position on the screen
-built from these counters.
+counts between two reads. BASIC's `MOUSE` does this subtraction and returns
+the movement.
 
 ## Gamepads
 
@@ -191,7 +191,8 @@ Up to four gamepads, slots 0-3, have ten bytes each, through indexes
 | 8-9 | Left and right triggers, 0-255. |
 
 Check bit 7 of byte 0 before trusting the rest: a slot with no pad reads as
-all zeros. BASIC's `JOY`, `PADBTN`, `PADSTICK` and `PADTRIG` read these bytes.
+all zeros. BASIC's `PADREAD` copies these bytes, and `PADON`, `PADDIR`,
+`PADSTICK`, `PADBTN`, `PADAXIS` and `PADTRIG` read the copy.
 
 ## Input events and interrupts
 

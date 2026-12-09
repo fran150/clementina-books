@@ -148,7 +148,7 @@ masks and acknowledgements to request and clear input interrupts.
 
 ### 105–111　　$69–$6F　　Input reserved
 
-These ids are reserved for future input descriptors. They do not give a
+These ids are reserved for MIA's input descriptors. They do not give a
 program seven extra general-purpose indexes. Use `$00-$4F` for descriptors
 whose addresses and behavior the program owns.
 

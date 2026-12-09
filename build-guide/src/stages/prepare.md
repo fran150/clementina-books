@@ -28,20 +28,9 @@ the software is ready on your computer.
 
 ## MIA's firmware
 
-MIA's firmware is one file, `mia.uf2`, built from the
-[clementina-mia](https://github.com/fran150/clementina-mia) repository. The
-kernel, WozMon and BASIC are inside it. You need the Raspberry Pi Pico SDK
-2.2.0, the Arm GNU toolchain and CMake; the repository's `setup_dev.sh`
-checks for them. Then:
-
-```bash
-git clone https://github.com/fran150/clementina-mia.git
-cd clementina-mia
-export PICO_SDK_PATH=/path/to/pico-sdk
-make build
-```
-
-The firmware is now in `build/mia.uf2`. You flash it in stage 1.
+MIA's firmware is one file, `mia.uf2`. Download it from the
+[clementina-mia releases page](https://github.com/fran150/clementina-mia/releases).
+The kernel, WozMon and BASIC are inside it. You flash it in stage 1.
 
 ## The SD card
 
@@ -65,14 +54,13 @@ On the computer you will build on, get:
 - a **serial terminal**: `screen` or `minicom` on Linux and macOS, PuTTY on
   Windows. MIA's USB console is a USB serial port; its speed setting doesn't
   matter.
-- the **video client**, from
-  [clementina-video-client](https://github.com/fran150/clementina-video-client).
-  It shows Clementina's screen and sends your keyboard over Wi-Fi. You first
-  need it in stage 6.
+- the **video client**, which shows Clementina's screen and sends your
+  keyboard over Wi-Fi (*User's Manual*, "The emulator", installs it). You
+  first need it in stage 6.
 
 ## Check
 
 - Every rail beeps from end to end, across all the boards.
 - No + rail beeps to a GND rail.
-- `build/mia.uf2` exists, the card holds `WIFI.CFG`, and every part in
+- `mia.uf2` is downloaded, the card holds `WIFI.CFG`, and every part in
   [Parts and tools](../parts-and-tools.md) is on the bench.

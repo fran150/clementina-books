@@ -37,8 +37,10 @@ fields returns the speed in use. The default is 1.2 MHz (`$124F80`).
 
 Three things change with the clock: how fast the CPU runs, the kernel's
 Timer 1 tick (192 Hz at 1.2 MHz) and with it `KJIFFY` and the cursor blink.
-MIA's own clocks, `TI` and key repeat do not. Up to 4.6875 MHz MIA runs the
-Pico at its rated 150 MHz; above that it overclocks the Pico to 256 MHz.
+MIA's own clocks, `TI` and key repeat do not. From 72 Hz to 4.6875 MHz MIA
+runs the Pico at its rated 150 MHz; above that it overclocks the Pico to
+256 MHz, and below it slows the Pico down, which pauses the sound until the
+speed rises again.
 
 ## Field entries
 

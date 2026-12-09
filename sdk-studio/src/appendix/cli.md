@@ -77,7 +77,7 @@ FILE/POINTER: SEVERITY CODE: MESSAGE
 | `clementina-emulator` | `clementina-6502` | The interactive emulator ([The emulator](../running/emulator.md), [Installing](../start/installing.md#what-it-installs)). |
 | `clementina-automation -sd FOLDER [-port N]` | `clementina-6502` | The headless emulator. |
 | `clementina-video-client [--server HOST:PORT]` | `clementina-video-client` | The screen and input devices. |
-| `clementina-render` | `clementina-video-client` | A video snapshot, as a JSON array on standard input, to a PNG on standard output. |
+| `clementina-render` | `clementina-video-client` | A video snapshot to a PNG on standard output: a raw snapshot file (`clementina-render FILE`, such as a `.video.bin`), or a JSON array of its bytes on standard input. |
 | `clementina-basic-lsp` | `clementina-sdk` | The BASIC language server, over standard input and output. |
 | `clementina-debug-adapter` | `clementina-sdk` | The debugger, as a Debug Adapter Protocol server. |
 | `clementina-mcp` | `clementina-sdk` | The MCP server, over standard input and output. |

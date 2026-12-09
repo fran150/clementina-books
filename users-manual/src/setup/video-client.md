@@ -69,9 +69,10 @@ Your computer's keyboard layout decides which character each key types:
 Clementina receives the character, not the key's position. Printable
 characters, RETURN, the cursor keys, HOME, Insert, Delete, Backspace, Tab
 and Escape all work, and `Ctrl` with a letter sends that control code
-(`Ctrl+C` stops a BASIC program). Function keys, End and Page Up/Down send
-nothing. Only plain ASCII characters reach Clementina: an accented letter
-such as `å` is dropped. [Key codes](../appendix/keys.md) lists what each key
+(`Ctrl+C` stops a BASIC program). Function keys, End and Page Up/Down type
+nothing, though a program can still read them, like every key, as held keys
+([Joysticks, mice and keys for games](../game-input.md)). Only plain ASCII
+characters are typed: an accented letter such as `å` is dropped. [Key codes](../appendix/keys.md) lists what each key
 sends.
 
 The mouse is sent only while it is **captured**: switch to control mode,

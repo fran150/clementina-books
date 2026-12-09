@@ -6,13 +6,15 @@
 
 ## Control codes
 
-These codes do something when printed with `PRINT CHR$(n)` or the kernel's
-`CHROUT`, instead of showing their tile. To show the tile itself, use
-`KERN_CHROUT_GLYPH` ([The kernel](../ml/kernel.md)).
+These codes do something when printed with the kernel's `CHROUT`, instead of
+showing their tile. To show the tile itself, use `KERN_CHROUT_GLYPH`
+([The kernel](../ml/kernel.md)). BASIC's `PRINT` draws every code as its tile
+except 13, which starts a new line.
 
 | Code | Does |
 | --- | --- |
 | `$08` (8) | Backspace: move left and erase. |
+| `$0A` (10) | Nothing: a line feed is ignored. |
 | `$0C` (12) | Clear the screen and home the cursor. |
 | `$0D` (13) | Start a new line. |
 | `$11` (17) | Cursor down. |

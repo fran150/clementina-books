@@ -1,8 +1,8 @@
 # Time
 
 The 6502's own sense of time is its clock, and that is not fixed: MIA can run
-it anywhere from 1 Hz to 8 MHz, and how fast the board will really go is not
-known yet. A loop or a VIA timer counts cycles, so it lasts longer or shorter
+it anywhere from 1 Hz to 8 MHz, and how fast a board can go differs from one
+board to the next. A loop or a VIA timer counts cycles, so it lasts longer or shorter
 with the speed. For time in seconds, MIA keeps two clocks of its own, driven
 by its hardware timer: the ones BASIC reads as `TICKS(0)` and `TI`
 ([Time](../basic/time.md)).

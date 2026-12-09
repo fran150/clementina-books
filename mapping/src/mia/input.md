@@ -225,9 +225,8 @@ the current gamepad records does not itself acknowledge an event.
 
 ### 69711　　$1104F　　Reserved
 
-This byte is reserved for later input state. It currently reads as zero.
-Programs should not assign it a private meaning, because future firmware
-may use it without moving the documented gamepad records.
+This byte is reserved for MIA's input state and reads as zero. Programs
+should not give it a meaning of their own.
 
 ### 69712–69721　　$11050–$11059　　GAMEPAD_0
 

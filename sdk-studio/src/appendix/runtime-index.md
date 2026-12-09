@@ -76,6 +76,51 @@ counts are bytes.
 | `MoveAnimation inst, x, y` | word, word | |
 | `StopAnimation inst` | | |
 
+## The sprite stream and actors
+
+| Macro | Arguments | Returns |
+| --- | --- | --- |
+| `SpritesBegin [first]` | byte: the first OAM record (0) | |
+| `PutShape shape, x, y[, flips[, palette]]` | word, word, byte (bit 0 X, bit 1 Y), byte 0-15 | |
+| `PutAnim actor` | | |
+| `SpritesEnd` | | A = the records this frame used |
+| `PlayAnim actor, anim` | | |
+| `StartAnim actor, anim` | | |
+| `TickAnim actor` | | A: `CL_TICK_FRAME` on a new frame, with `CL_TICK_WRAP` when it went back to the first |
+| `ActorPos actor, x, y` | word, word | |
+| `ActorHits a, b` | | A = the hit types of `a`'s boxes that touch `b`'s, X = those of `b`'s that touch `a`'s |
+| `ActorMapHits actor, map` | | A = the hit types of the map cells under the actor's boxes |
+
+## Maps and the camera
+
+| Macro | Arguments | Returns |
+| --- | --- | --- |
+| `CameraInit map, x, y[, set]` | word, word, byte 0-1 | |
+| `CameraSet x, y` | word, word | `cl_camera_x`, `cl_camera_y` = where it is |
+| `CameraBounds left, top, right, bottom` | 4 words | |
+| `CameraRegion region` | byte: `MAP_<MAP>_<REGION>` | |
+| `MapProbe map, x, y` | word, word | A = the hit types of the cell under that pixel; carry set outside the map |
+| `MapHits map, x, y, width, height` | word, word, byte, byte | A = the hit types of every cell the rectangle touches |
+| `NextSpawn map, left, top, right, bottom` | 4 words | the next object in the area: x in `cl_a0`/`cl_a1`, y in `cl_a2`/`cl_a3`, type (`OBJ_*`) in `cl_a4`, value in `cl_a5`; carry set when none is left |
+| `ForgetSpawns map` | | |
+| `RegionAt map, x, y` | word, word | A = the first region holding that pixel; carry set if none |
+| `MapSetCell map, col, row, tile, attr, bits` | word, word, byte, byte, byte | |
+| `MapStamp map, col, row, stamp` | word, word, byte: `STAMP_*` | |
+| `MapReset map` | | |
+
+## Text
+
+| Macro | Arguments | Returns |
+| --- | --- | --- |
+| `TextLayer layer` | byte: 0 the overlay (the default), 1-8 background table 0-7 | |
+| `TextAttr attr` | byte: the cell attribute | |
+| `TextBase base` | byte: added to each character code | |
+| `TextAt col, row` | byte, byte | |
+| `PrintChar c` | byte | |
+| `PrintStr label` | a zero-terminated string | |
+| `PrintBcd value` | byte: two BCD digits | |
+| `PrintDec value, digits` | word, byte 1-5 (zero-padded) | |
+
 ## Sound
 
 | Macro | Arguments | Returns |
@@ -102,7 +147,18 @@ counts are bytes.
 | --- | --- | --- |
 | `WaitTick` | | A = the ticks since the last `WaitTick` (1-255); the first returns at once with 1 |
 | `ReadPad player` | byte 0-3 | A = the `CL_PAD_*` bits held; player 0 adds the keyboard |
+| `ReadPadPressed player` | byte 0-3 | as `ReadPad`, and `cl_pad_pressed` = the bits pressed since that player's last call |
 | `KeyHeld usage` | byte: a Keyboard/Keypad usage | A = nonzero while that key is held |
+
+## Utilities
+
+| Macro | Arguments | Returns |
+| --- | --- | --- |
+| `ClearBss` | | zeroes BSS, the library's too: call it first |
+| `Random` | | A = a pseudo-random byte; keeps X and Y |
+| `SeedRandom value` | word | |
+| `SetColors bank, first, count, colors` | byte 0-15, byte 0-7, byte, a label of RGB565 words | |
+| `CycleColors bank, first, count` | byte 0-15, byte 0-7, byte | |
 
 ## Interrupt handlers
 
@@ -126,7 +182,9 @@ after `LibRestore`.
 | `CL_ERR_RANGE` | 4 | Coordinates or a size fall outside the asset. |
 | `CL_ERR_MISSING` | 5 | A shape an animation uses isn't loaded. |
 | `CL_ERR_ARGUMENT` | 6 | An argument is out of range. |
+| `CL_ERR_AUDIO` | 7 | MIA's audio is an older layout; update its firmware. `PlaySong` and `PlaySound`. |
 | `CL_ANIM_SIZE` | 12 | Bytes in an animation instance. |
+| `CL_ACTOR_SIZE` | 10 | Bytes in an actor: `CL_ACT_ANIM` (2), `CL_ACT_FRAME`, `CL_ACT_TICKS`, `CL_ACT_X` and `CL_ACT_Y` (signed words, on screen), `CL_ACT_FLAGS` (bit 0 flip X, bit 1 flip Y) and `CL_ACT_PAL` (`$80` + a palette bank, or 0 as drawn). |
 | `CL_STATE_SIZE` | 42 | Zero-page bytes `LibSave` keeps. |
 | `CL_PAD_UP`, `CL_PAD_DOWN`, `CL_PAD_LEFT`, `CL_PAD_RIGHT` | `$01`, `$02`, `$04`, `$08` | `ReadPad`: the d-pad or the left stick. |
 | `CL_PAD_A`, `CL_PAD_B` | `$10`, `$20` | `ReadPad`: buttons A and B. |

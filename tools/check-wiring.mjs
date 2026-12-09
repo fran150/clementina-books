@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: GPL-3.0-only
 // Checks the build guide's wiring tables against the rev 1 netlist in clementina-hardware at the
-// commit manifest.json pins, and writes the guide's pin tables (build-guide/generated/pins.md)
-// from the same netlist. The wiring tables are written by hand; this proves them.
+// commit manifest.json pins, and writes the guide's pin tables (build-guide/generated/pins.md),
+// the PCB's headers included, from the same netlist. The wiring tables are written by hand; this proves them.
 //
 //   node tools/check-wiring.mjs [--hardware DIR] [--check]
 //
@@ -313,6 +313,19 @@ export function renderPins(board, commit) {
       out.push(`| ${n} | \`${name}\` | ${sig === 'unconnected' ? 'unconnected' : `\`${sig}\``} | ${also} |`);
     }
     out.push('', `<!-- ANCHOR_END: ${ref} -->`, '');
+  }
+  // The PCB's box headers: odd pins in one row, even pins in the other, as on the board.
+  const header = ref => [...board.pads.keys()].filter(p => p.startsWith(`${ref}.`))
+    .sort((a, b) => a.localeCompare(b, 'en', {numeric: true})).map(p => {
+      const net = board.pads.get(p);
+      return net === '+5V' ? '5 V' : signalName(net);
+    });
+  const expansion = header('J1');
+  if (header('J2').join() !== expansion.join()) throw Error('J1 and J2 no longer carry the same signals');
+  for (const [anchor, title, signals] of [['J1', 'J1 and J2: expansion headers', expansion], ['J3', 'J3: user port', header('J3')]]) {
+    out.push(`<!-- ANCHOR: ${anchor} -->`, `### ${title}`, '', '| Pin | Signal | Pin | Signal |', '| ---: | --- | ---: | --- |');
+    for (let i = 0; i < signals.length; i += 2) out.push(`| ${i + 1} | \`${signals[i]}\` | ${i + 2} | \`${signals[i + 1]}\` |`);
+    out.push('', `<!-- ANCHOR_END: ${anchor} -->`, '');
   }
   return out.join('\n');
 }

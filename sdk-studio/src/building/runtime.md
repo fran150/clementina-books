@@ -42,6 +42,7 @@ passes the arguments and calls the routine:
 | 4 | `CL_ERR_RANGE` | Coordinates or a size fall outside the asset. |
 | 5 | `CL_ERR_MISSING` | A shape an animation uses isn't loaded. |
 | 6 | `CL_ERR_ARGUMENT` | An argument is out of range. |
+| 7 | `CL_ERR_AUDIO` | MIA's audio is an older layout; update its firmware. |
 
 The routines use 42 bytes of zero page for arguments and scratch space.
 They also use MIA index descriptors `$40` and `$41`, both index windows,
@@ -390,6 +391,98 @@ If a frame's shape isn't loaded, the frame is skipped and `cl_error` reports
 `DrawShape` and the animations raise the sprite count when they reach past
 it, but never lower it. Fewer records to scan means less work for MIA.
 
+### The sprite stream
+
+The stream is the other way to draw sprites: redraw every one each frame,
+in the order you want them on top, and let the library number the records.
+
+| Macro | Does |
+| --- | --- |
+| `SpritesBegin [first]` | Starts this frame's sprites at record `first` (0). |
+| `PutShape shape, x, y[, flips[, palette]]` | Appends a shape with its origin at (x, y); `flips` bit 0 mirrors it left to right, bit 1 top to bottom; `palette` (0-15) replaces every sprite's bank, for a recolored enemy. |
+| `PutAnim actor` | Appends an actor's current frame. |
+| `SpritesEnd` | Hides the records the last frame used beyond this one's and sets the sprite count. A = the records this frame used. |
+
+The shapes and animations come from tables the build writes into the
+program (`SHAPE_HERO_DATA`, `ANIM_WALK_DATA`) for every tileset included as
+a sprite file, so the stream reads CPU memory and needs no `Load`. A
+sprite's offset from the origin is a signed byte (-120 to 120), and an
+animation has at most 42 frames. A sprite wholly off the 320 × 200 screen is
+written hidden, so a shape partly off an edge clips cleanly.
+
+## Actors and hitboxes
+
+An *actor* is `CL_ACTOR_SIZE` (10) bytes the game reserves: an animation,
+its frame and ticks, a screen position (`CL_ACT_X`, `CL_ACT_Y`, signed
+words), flips that mirror the whole animation (`CL_ACT_FLAGS`) and a palette
+override (`CL_ACT_PAL`, `$80` plus a bank). The game writes the position and
+flags itself, or with `ActorPos`.
+
+| Macro | Does |
+| --- | --- |
+| `PlayAnim actor, anim` | Starts `anim` unless the actor already plays it. |
+| `StartAnim actor, anim` | Starts `anim` from its first frame. |
+| `TickAnim actor` | One tick: A has `CL_TICK_FRAME` on a new frame, and `CL_TICK_WRAP` when it went back to the first. It never draws. |
+| `ActorPos actor, x, y` | Moves its origin. |
+| `ActorHits a, b` | A = the hit types of `a`'s boxes that touch one of `b`'s, X = the types of `b`'s that touch one of `a`'s. |
+| `ActorMapHits actor, map` | A = the hit types of the map cells under the actor's boxes. |
+
+A shape's hitboxes and a map's collision boxes each carry a *hit type*,
+such as `body`, `hammer` or `solid`. The build numbers a project's hit types
+(at most eight, in alphabetical order) as the bits `HIT_<NAME>`, so one test
+asks about several: a hero whose `HIT_HAMMER` box touched an enemy's
+`HIT_ENEMY` knocks it out; its `HIT_BODY` touching `HIT_ENEMY` loses a life.
+An animation frame uses its shape's boxes, mirrored with the frame and the
+actor. Set both actors' positions before testing them. `ActorMapHits` needs
+the actor's position in map pixels, so games usually probe the map at
+points they choose instead (below).
+
+## Maps and the camera
+
+A *map* is a background loaded whole into MIA RAM. The camera shows it in
+viewport mode 5, an 80 × 50 cell plane that wraps, and scrolls in any
+direction.
+
+| Macro | Does |
+| --- | --- |
+| `CameraInit map, x, y[, set]` | Shows the map with the screen's top-left at map pixel (x, y), on background table set 0 or 1. The camera may go anywhere on the map. |
+| `CameraSet x, y` | Moves the camera, kept inside its bounds, copies the columns and rows that came into view and sets the scroll. `cl_camera_x` and `cl_camera_y` hold where it ended up. A move of 25 cells or more redraws the screen. |
+| `CameraBounds left, top, right, bottom` | Where the screen's top-left may go. |
+| `CameraRegion region` | Keeps the screen inside one of the map's regions (`MAP_<MAP>_<REGION>`); call `CameraSet` after it. |
+| `MapProbe map, x, y` | A = the hit types of the cell under that pixel. Outside the map: 0, with carry set. |
+| `MapHits map, x, y, width, height` | A = the hit types of every cell the rectangle touches. |
+| `NextSpawn map, left, top, right, bottom` | The next object in that area of map pixels that hasn't spawned, marked as spawned: x in `cl_a0`/`cl_a1`, y in `cl_a2`/`cl_a3`, its type (`OBJ_*`) in `cl_a4` and its value in `cl_a5`. Carry set when none is left. |
+| `ForgetSpawns map` | Lets every object spawn again. |
+| `RegionAt map, x, y` | A = the first region holding that pixel; carry set if none does. |
+| `MapSetCell map, col, row, tile, attr, bits` | Changes one cell, its hit types and, if the camera shows it, the screen: a broken block, an opened door. |
+| `MapStamp map, col, row, stamp` | Places a stamp (`STAMP_*`) with its top-left at that cell: its tiles, attributes and hit types. |
+| `MapReset map` | Puts the hit types back as built and forgets spawns. `Load` the map again for its cells. |
+
+Sprites are placed on the screen, so a game keeps its actors in map pixels
+and subtracts `cl_camera_x` and `cl_camera_y` before drawing them.
+
+The build turns a map's collision boxes into a grid of hit types, one byte
+per 8 × 8 cell, kept in the program's memory: the map's width × height
+bytes, twice, the grid and a copy for `MapReset`. Call `NextSpawn` each frame
+until carry is set, with the screen's area and a margin; objects are sorted
+along the map's longer side, so a scrolling game's scan stops early.
+
+## Text
+
+| Macro | Does |
+| --- | --- |
+| `TextLayer layer` | 0 the overlay (the default), 1-8 background table 0-7. |
+| `TextAttr attr` | The attribute of the characters that follow. |
+| `TextBase base` | Added to each character code to make its tile. |
+| `TextAt col, row` | Where the next character goes. |
+| `PrintChar c` | One character; the cursor moves on. |
+| `PrintStr label` | A zero-terminated string. |
+| `PrintBcd value` | A BCD byte's two digits. |
+| `PrintDec value, digits` | A word in decimal, zero-padded to 1-5 digits. |
+
+The cursor has its own index descriptors, so other library calls in between
+don't move it.
+
 ## Sound
 
 MIA has four voices. A song plays on MIA's sequencer, which reads its tracks
@@ -428,6 +521,7 @@ has the tables, the planes and the registers behind them.
 | --- | --- |
 | `WaitTick` | Waits for MIA's 60 Hz count to move on. A = the ticks since the last `WaitTick`, normally 1; the first returns at once. |
 | `ReadPad player` | A = the controls held on gamepad `player` (0-3), a bit each. Player 0 adds the keyboard. |
+| `ReadPadPressed player` | As `ReadPad`, and `cl_pad_pressed` = the bits newly pressed since that player's last call. |
 | `KeyHeld usage` | A = nonzero while that key is held. |
 
 `WaitTick` reads the count with MIA's `CLOCK_SNAPSHOT` command, so it keeps
@@ -457,6 +551,16 @@ shows the full key bitmap and gamepad records.
 
 Both read what is held now, not typed text: `KERN_GETKEY_NB` still returns
 the characters typed, and neither affects the other.
+
+## Utilities
+
+| Macro | Does |
+| --- | --- |
+| `ClearBss` | Zeroes BSS, the library's included. Call it before anything else. |
+| `Random` | A = a pseudo-random byte. Keeps X and Y. |
+| `SeedRandom value` | Starts the generator from a word. |
+| `SetColors bank, first, count, colors` | Writes `count` RGB565 words from a label into palette bank `bank` from color `first`. |
+| `CycleColors bank, first, count` | Rotates `count` colors of a bank one place: water, lava, a blinking light. |
 
 ## Interrupts
 

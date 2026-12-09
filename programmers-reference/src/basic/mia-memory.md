@@ -26,7 +26,7 @@ and CPU addresses are different things: `PEEK($0400)` reads the 6502's memory,
 | `$11000-$1107F` | Input: keys, mouse, gamepads, the clock snapshot. |
 | `$12000-$1205F` | Sound: the four voices, the filter and the sound controls. |
 | `$13000-$13BFF` | The SD card's control block and buffers. |
-| `$14000-$3FFFF` | Free for programs: 180 KiB. |
+| `$14000-$3FFFF` | Free for programs: 176 KiB. |
 
 The free area is the program's to use: MIA writes there only when a statement
 tells it to. The one BASIC statement that picks an address there by itself is

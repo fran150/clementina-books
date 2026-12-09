@@ -31,7 +31,7 @@ voice's sequencer status and the filter
 | `$01` | `VOLUME` | Master volume, 0-15 (low nibble). 15 at reset. The one header byte a program writes. |
 | `$02` | `STATUS` | Bit 0: audio is running. Bit 1: register writes came faster than MIA could take them. |
 | `$03` | `CHANNELS` | The number of voices, 4. |
-| `$04-$05` | `TICK_RATE` | 24,000, little-endian: the unit of the sequencer's note lengths. |
+| `$04-$05` | `RATE` | 24,000, little-endian: the tick rate, the unit of the sequencer's note lengths. |
 | `$06` | `FLAGS` | Bit 0: stereo output. |
 | `$07-$0F` | | Reserved; write zero. |
 
@@ -156,9 +156,9 @@ reserved; a program should not infer extra features from them.
 
 ### 73735–73743　　$12007–$1200F　　Header reserved
 
-These nine bytes complete the 16-byte audio header. They have no current
-audio fields. Write zero if a program fills the whole header, and do not
-use them as private storage because future firmware may assign them.
+These nine bytes complete the 16-byte audio header and are reserved. Write
+zero if a program fills the whole header, and do not use them as private
+storage.
 
 ### 73744–73745　　$12010–$12011　　VOICE_0_FREQ
 

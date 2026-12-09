@@ -62,8 +62,11 @@ HELLO BOB
 
 If the line has too few values, `INPUT` asks for the rest with `??`. If it
 has too many, the extra ones are dropped and `?EXTRA IGNORED` is printed. A
+value that isn't a number where a number is expected prints
+`?REDO FROM START`, and `INPUT` asks for the whole line again. A
 comma always separates values, so a string with a comma loses everything from
-the comma on. An empty line stops the program quietly; `CONT` continues it.
+the comma on. An empty line stops the program quietly, and Ctrl-C stops it
+with `BREAK IN`; either way `CONT` runs the `INPUT` again.
 
 <!-- example: keys="1\r2\r" -->
 ```basic
@@ -118,10 +121,10 @@ Chooses where keys, the mouse and gamepads come from.
 
 | Argument | Range | Meaning |
 | --- | --- | --- |
-| *mode* | 0-2 | 0 the console (MIA's USB serial line, text only), 1 the video client over Wi-Fi, 2 a USB keyboard. |
+| *mode* | 0-2 | 0 the console (MIA's USB serial line, text only), 1 the video client over Wi-Fi, 2 a USB keyboard (reserved). |
 
 A source that MIA does not report as available gives
-`?ILLEGAL QUANTITY ERROR`. No current MIA firmware offers mode 2.
+`?ILLEGAL QUANTITY ERROR`. MIA never reports mode 2 available.
 
 ```basic
 10 INPUTMODE 0

@@ -115,9 +115,8 @@ so a program can switch to its own font (see [Graphics](graphics.md)).
 
 - `INPUT "PROMPT";A$,B` prints the prompt and a question mark, lets the user
   type a line in the screen editor, and assigns the comma-separated values
-  to the variables. A number that does not parse is meant to give
-  `?REDO FROM START` and ask again; the current ROM has a bug and stops the
-  program with `?SYNTAX ERROR` instead.
+  to the variables. A value that isn't a number where one is expected gives
+  `?REDO FROM START`, and `INPUT` asks again.
 - `GET K$` waits for one key and puts it in `K$` without printing it.
   `GET N` accepts only a digit key.
 

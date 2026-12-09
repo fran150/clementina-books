@@ -15,8 +15,7 @@ same format as the Commodore 64's program files:
 | 2 on | The bytes to load there. |
 
 A PRG file does not record a bank: `BLOAD` puts code meant for `$8000-$BFFF`
-in the bank `BANK` chose. The SDK's linker and the example runner in this
-book's repository write this format
+in the bank `BANK` chose. The SDK's linker writes this format
 ([Mixing BASIC and machine language](../ml/mixing.md)).
 
 ## Saved BASIC programs

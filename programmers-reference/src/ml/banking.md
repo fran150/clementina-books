@@ -107,7 +107,7 @@ loop:   lda #1
 ```
 
 It moves one byte at a time through zero page. A routine that moves more
-uses a buffer in base RAM, such as `$0280-$02F7`, or MIA: MIA has 180 KiB of
+uses a buffer in base RAM, such as `$0280-$02F7`, or MIA: MIA has 176 KiB of
 free RAM and copies blocks by itself ([The MIA model](../mia/model.md)).
 
 ## Interrupts and banks

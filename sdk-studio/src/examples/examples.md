@@ -337,8 +337,9 @@ The program:
   is MIA's millisecond clock, so the ship covers 100 pixels a second
   however long a pass of the loop takes.
 
-To change the ship, open the project in Studio, edit the tiles or the
-palette, save and build again; the program doesn't change. [Graphics in a
+To recolor the ship, open the project in Studio, edit the palette, save
+and build again; the program doesn't change. Its tileset has no drawings,
+so Studio keeps its tiles as they are. [Graphics in a
 BASIC program](../building/basic.md#graphics-in-a-basic-program) and
 [Before the program: `build.video`](../building/loading.md#before-the-program-buildvideo)
 have the details.

@@ -4,7 +4,7 @@ From the end of the image up to `$BFFF`
 
 BASIC keeps a program and its data in one block of RAM, from the first byte
 after the image up to `$BFFF`, the last byte below the I/O area. In the build
-this book describes that is `$63A0-$BFFF`, 23,648 bytes; the ROM's `make`
+this book describes that is `$6655-$BFFF`, 22,955 bytes; the ROM's `make`
 prints the figure for each build. The block crosses `$8000`, so its top
 16 KiB is extended RAM bank 0 ([Extended RAM](extended-ram.md)).
 
@@ -56,8 +56,10 @@ A stored line is:
 ```
 
 The link is the address of the next line; a link with a zero high byte ends
-the program. Keywords are stored as one-byte tokens, everything else as
-typed.
+the program. Keywords are stored as tokens, everything else as typed. A
+token is one byte, `$80-$CB` or `$FE`, or two: a `$FC`, `$FD` or `$FF`
+prefix, then a second byte. The Programmer's Reference's Appendix A lists
+them all.
 
 Clementina keeps the colors you typed in string literals. A line with styled
 literals carries a *style sidecar* after its `$00`, which the interpreter
@@ -147,7 +149,7 @@ These range boundaries identify where the workspace sits, not fixed
 addresses for individual variables. The zero-page pointers above locate
 its parts at any moment.
 
-### 25504–32767　　$63A0–$7FFF　　BASIC workspace in base RAM
+### 26197–32767　　$6655–$7FFF　　BASIC workspace in base RAM
 
 The workspace starts immediately after the resident image in this build.
 Program lines grow upward from its first byte. Variables and arrays follow

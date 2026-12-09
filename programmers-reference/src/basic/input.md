@@ -146,9 +146,9 @@ consumer keys 2, mouse 4, and gamepads 0-3 as 8, 16, 32 and 64.
 ## The input source
 
 `INPUTMODE n` chooses where input comes from: 0 the **console** (MIA's USB
-serial line, which carries text only), 1 the video client over **Wi-Fi**, or
-2 a USB keyboard, which no current MIA firmware offers. A source MIA does not
-report as available gives `?ILLEGAL QUANTITY ERROR`.
+serial line, which carries text only) or 1 the video client over **Wi-Fi**.
+A source MIA does not report as available gives `?ILLEGAL QUANTITY ERROR`;
+2, a USB keyboard, is reserved, and MIA never reports it available.
 
 How all this looks in MIA's memory is in Part III, [Input](../mia/input.md),
 and in *Mapping Clementina*, [Input](../../../mapping/src/mia/input.md).

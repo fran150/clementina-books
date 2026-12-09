@@ -48,9 +48,9 @@ individual fields and address formulas.
 
 ### 68944–69631　　$10D50–$10FFF　　Firmware reserved
 
-This gap follows sprite memory and precedes input state. It is kept for
-future firmware data, so a program should not place assets or tracks here.
-Its current lack of assigned fields does not make it stable free memory.
+This gap follows sprite memory and precedes input state. It belongs to MIA's
+firmware, so a program should not place assets or tracks here, even though
+no field is assigned in it.
 
 ### 69632–69759　　$11000–$1107F　　Input and clock
 
@@ -77,9 +77,8 @@ explains each field and the shared record layout.
 ### 73824–77823　　$12060–$12FFF　　Firmware reserved
 
 This unassigned area separates audio from SD and file-system state. It
-remains MIA-owned so future audio firmware can expand its state without
-taking program RAM. A sequencer track should be placed in the program
-area instead.
+belongs to MIA's firmware; a sequencer track goes in the program area
+instead.
 
 ### 77824–80895　　$13000–$13BFF　　SD and file system
 

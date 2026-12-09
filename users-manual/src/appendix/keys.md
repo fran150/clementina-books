@@ -24,7 +24,8 @@ receives it, and `ASC` turns it into a number: `GET K$:PRINT ASC(K$)`.
 The cursor keys, HOME and Insert send the same codes as on a Commodore 64.
 Some control keys share a code with another key: `Ctrl+H` is Backspace,
 `Ctrl+Q` is cursor down and `Ctrl+S` is HOME. `Ctrl+C` stops a running
-BASIC program. Function keys, End, Page Up and Page Down send nothing.
+BASIC program. Function keys, End, Page Up and Page Down type nothing,
+though `KEYDOWN` (below) still sees them.
 
 ## Keys held down
 

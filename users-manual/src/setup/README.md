@@ -18,7 +18,7 @@ your keyboard, mouse and gamepads. Pick a path, follow its section, then read
 **For the board:**
 
 - The Clementina board with its chips in their sockets. Building the board
-  is covered in the *Hardware & MIA Technical Reference*.
+  is covered in *Building Clementina*.
 - A Raspberry Pi Pico 2 WH (the W with headers) for MIA.
 - The Adafruit 4682 microSD breakout and a microSD card formatted FAT32,
   like most cards come.

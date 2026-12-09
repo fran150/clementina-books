@@ -569,14 +569,13 @@ their own use of these 72 bytes.
 
 The final 32 bytes belong to the machine. WozMon uses eight while it runs;
 the kernel's interrupt handler and loader use the bytes at `$F0-$FB`.
-The remaining bytes are reserved for future system growth.
+The remaining bytes are reserved for the system.
 
 ### 224–231　　$E0–$E7　　System spare
 
-No current kernel or BASIC routine uses these eight bytes. They remain
-reserved so future system code can grow without taking back the documented
-program area at `$98-$DF`. Code that needs scratch zero page should use
-that program area rather than depending on this gap.
+No kernel or BASIC routine uses these eight bytes, but they are reserved
+for the system. Code that needs scratch zero page uses the program area at
+`$98-$DF` instead.
 
 ### 232　　$E8　　XAML
 

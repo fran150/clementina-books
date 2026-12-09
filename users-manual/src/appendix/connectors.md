@@ -1,7 +1,7 @@
 # F. Connectors at a glance
 
-The rev 1 board's connectors, from its schematic. Pin by pin details are in
-the *Hardware & MIA Technical Reference*.
+The rev 1 board's connectors, from its schematic. The user port's and the
+expansion headers' pins are listed in *Building Clementina*, Appendix C.
 
 | Connector | Where | What it is for |
 | --- | --- | --- |

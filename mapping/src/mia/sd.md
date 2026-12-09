@@ -42,8 +42,7 @@ this:
 | Handle | Used by |
 | --- | --- |
 | 0-15 | BASIC's file numbers `#1`-`#16`, one to one: `OPEN ... AS #n` uses handle `n-1`. |
-| 14 | `KERN_LOAD`, and so `BLOAD` and `BRUN`, while it reads a file. |
-| 15 | BASIC's `LOAD` and `SAVE`, while they stream a program. |
+| 15 | Also BASIC's `LOAD`, `SAVE` and `BSAVE`, and `KERN_LOAD` (so `BLOAD` and `BRUN`), while they read or write a file. |
 
 The directory listing has one cursor of its own, and loading or saving a
 whole file between the card and MIA RAM uses its own file internally, so
@@ -120,7 +119,8 @@ SD busy flag still reports work in progress.
 A 24-bit MIA RAM address, low byte first. Whole-file load, whole-file save
 and partial-load commands use it as the destination or source of their
 direct MIA RAM transfer. A program must choose an area it owns, commonly
-`$14000-$3FFFF`, or deliberately target video memory for an asset load.
+`$14000-$3FFFF`, or deliberately target video memory for an asset load. An
+address past `$3FFFF` fails with `ERROR_FS_INVALID_REQUEST`.
 
 ### 77839　　$1300F　　SD_FILE_HANDLE
 
@@ -151,9 +151,8 @@ a later operation can replace it.
 
 ### 77843　　$13013　　SD_FLAGS
 
-Reserved in the current control block. Write zero when preparing a whole
-control record, and do not use this byte as program storage. Future
-firmware can assign additional request flags here.
+Reserved. Write zero when preparing a whole control record, and do not use
+this byte as program storage.
 
 ### 77844–77847　　$13014–$13017　　SD_CARD_SECTORS
 

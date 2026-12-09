@@ -14,7 +14,7 @@
 | `$0415` | `KERN_PRBYTE` | Prints A as two hex digits. |
 | `$0418` | `KERN_PRSTR` | Prints the zero-terminated string KPTR points at, up to 255 bytes. |
 | `$041B` | `KERN_LOAD` | Streams a PRG file into CPU RAM. A is the bank for $8000-$BFFF and KPTR a destination override or 0; C=1 jumps to KTMP (0 for the first byte) instead of returning. |
-| `$041E` | `KERN_EDITKEY` | Screen editor: returns the next character of the line edited on screen, ending with CR; BASIC reads its input lines through it. |
+| `$041E` | `KERN_EDITKEY` | Screen editor: returns the next character of the line edited on screen, ending with CR; Ctrl-C instead returns $03 with EDIT_STATE still 0. BASIC reads its input lines through it. |
 | `$0421` | `KERN_CHROUT_GLYPH` | Draws A as a raw glyph at the cursor, never as a control code; A, X and Y are preserved. |
 | `$0424` | `KERN_WOZMON` | Enters the WozMon monitor; its Q command returns to BASIC through KERN_WARMSTART. |
 | `$0427` | `KERN_SET_BACKDROP` | Sets the screen backdrop color selector to A. |

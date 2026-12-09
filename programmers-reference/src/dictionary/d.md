@@ -52,7 +52,7 @@ variable of the same name outside the function is not changed.
 `DEF` works only in a program: in direct mode it gives
 `?ILLEGAL DIRECT ERROR`. A string function, such as `FNA$`, gives
 `?TYPE MISMATCH ERROR`. Calling a function before its `DEF` has run gives
-`?UNDEFINED FUNCTION ERROR`.
+`?UNDEF'D FUNCTION ERROR`.
 
 ```basic
 10 DEF FNR(X)=INT(X*100+.5)/100

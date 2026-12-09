@@ -131,7 +131,7 @@ carries on. The music text is MML, the language of MSX BASIC's `PLAY`.
 | Text | Meaning |
 | --- | --- |
 | `A`-`G` | A note. `#` or `+` makes it sharp, `-` flat. A length and dots can follow. |
-| `R` | A rest, with an optional length and dots. |
+| `R` or `P` | A rest, with an optional length and dots. |
 | `O n` | Octave 0-7. `O4` holds middle C. |
 | `<`, `>` | One octave down or up. |
 | `L n` | The default length, 1-64: `L4` is a quarter note. |

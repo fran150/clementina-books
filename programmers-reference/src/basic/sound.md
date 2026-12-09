@@ -95,9 +95,9 @@ not spend any time on it. The program can draw, read keys and even wait in
 60 BAND 1
 ```
 
-Set each voice's waveform, envelope, pan and volume before its track starts:
-the track itself only plays notes and rests, and can change the waveform and
-volume.
+Set each voice's envelope and pan before its track starts: the track itself
+plays notes and rests, and can change only the waveform, the volume, the
+modulation and the filter.
 
 The music text is **MML**, the language of MSX BASIC's `PLAY`. Letters can be
 upper or lower case, and spaces and commas are ignored, except between the

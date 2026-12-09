@@ -71,7 +71,7 @@ line under the cursor, whatever is typed on it. To change a program line,
 | Insert | `$94` | Open a space at the cursor. |
 | RETURN | `$0D` | Hand the line under the cursor to BASIC. |
 | Esc | `$1B` | Start an editor command: color, reverse, flip, glyph set (see [Styled strings](styled-strings.md)). |
-| Ctrl-C | `$03` | Stop a running program. |
+| Ctrl-C | `$03` | Stop a running program, also one waiting in `GET` or `INPUT`. At the `READY.` prompt, drop the line being typed. |
 
 A line that runs past column 39 continues on the next row, and the editor
 remembers that the two rows are one **logical line**: RETURN on either row
@@ -115,14 +115,15 @@ The full list of keywords and their token values is in
   `?SYNTAX ERROR IN 20`. The messages are listed in
   [Error messages](errors.md).
 
-Stopping a program for any reason, an error included, also stops background
-music started with `TRACK` and `BAND`.
+`END`, `STOP`, Ctrl-C, an error and `NEW` also stop background music started
+with `TRACK` and `BAND`. A program that runs off its last line leaves the music
+playing.
 
 ## Where the program lives
 
 The kernel, WozMon and BASIC itself are loaded into RAM from `$0400` up at
 power-on. BASIC's **workspace** follows them and runs to `$BFFF`: about
-23 KiB that hold the program, its variables, its arrays and its strings, in
+22 KiB that hold the program, its variables, its arrays and its strings, in
 that order from the bottom, with strings growing down from the top.
 [Numbers, strings and variables](variables.md) explains how the space is
 shared; *Mapping Clementina*'s

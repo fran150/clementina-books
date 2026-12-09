@@ -201,7 +201,7 @@ console.
 
    ```basic
    10 SNDON
-   20 WAVE 0,1:ADSR 0,0,8,12,6
+   20 WAVE 0,64:ADSR 0,0,8,12,6
    30 NOTE 0,48
    40 DELAY 500
    50 GATE 0,0

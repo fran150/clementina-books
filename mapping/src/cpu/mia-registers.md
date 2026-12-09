@@ -114,8 +114,8 @@ own handler in front reads both before passing control on.
 typed character, or `$00` when the queue is empty. `INPUT_CHAR_COUNT`
 (`$FFF4`) says how many are waiting, up to 64, and `INPUT_STATUS` (`$FFF2`)
 summarizes what is held down and which input source is active
-([Input state](../mia/input.md) has its bits). The kernel's `CHRIN` and
-`GETKEY_NB` read the queue for BASIC.
+([Input state](../mia/input.md) has its bits). The kernel's `KERN_CHRIN` and
+`KERN_GETKEY_NB` read the queue for BASIC.
 
 ## The context stack: `$FFF5`
 
@@ -255,10 +255,9 @@ codes](../spaces/codes.md#errors-ffec) explain each nonzero value.
 
 ### 65517　　$FFED　　ERROR_H
 
-The high error register is currently unused. It is read-only and does not
-pop the error queue; active error codes come from `ERROR_L` at `$FFEC`.
-Programs should not use it as storage or infer future behavior from its
-current value.
+The high error register is reserved. It is read-only and does not pop the
+error queue; error codes come from `ERROR_L` at `$FFEC`. Programs should not
+depend on its value.
 
 ### 65518　　$FFEE　　IRQ_MASK_L
 

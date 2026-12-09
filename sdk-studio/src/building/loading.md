@@ -154,6 +154,22 @@ The bootstrap only starts the program; the game loads its assets itself,
 through the Clementina library, when it wants them
 ([The asset build](asset-build.md)).
 
+When the included assets have a song or a sound, the bootstrap first checks
+the MIA firmware:
+
+<!-- example: skip -->
+```basic
+10 REM CHECK THE MIA FIRMWARE
+20 IF MPEEK(73728)<3 THEN PRINT "THIS NEEDS NEWER MIA FIRMWARE.":END
+30 BANK 0:BRUN "WALKER.PRG"
+```
+
+Byte `$12000` (73728) is MIA's audio layout. Firmware older than layout 3
+reads the waveform numbers of songs and sounds as other waveforms, so the
+bootstrap stops there with a message instead of starting a game that plays
+the wrong sounds. If the game is started some other way, `PlaySong` and
+`PlaySound` start nothing on that firmware and fail with `CL_ERR_AUDIO`.
+
 ## On a real card
 
 Copy the **contents** of `build/sd` to a folder on the card. On Clementina,

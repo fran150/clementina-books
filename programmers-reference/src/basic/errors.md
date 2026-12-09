@@ -84,7 +84,8 @@ GET A$
 Pressing Ctrl-C while a program runs, or a `STOP` statement, stops the
 program with `BREAK IN` and the line number. This is not an error: `CONT`
 carries on from the next statement, as long as the program has not been
-changed.
+changed. A program stopped while it waited in `GET` or `INPUT` runs that
+statement again.
 
 ```basic
 10 PRINT "ONE"
@@ -106,7 +107,6 @@ Typing `CONT` then prints `TWO`.
 `INPUT` has two messages of its own, which do not stop the program:
 
 - `?REDO FROM START`: a number was expected and something else was typed.
-  `INPUT` asks for the whole line again. The current ROM has a bug here: it
-  stops with `?SYNTAX ERROR` instead of showing this message.
+  `INPUT` asks for the whole line again.
 - `?EXTRA IGNORED`: more values were typed than there are variables. The extra
   ones are dropped.

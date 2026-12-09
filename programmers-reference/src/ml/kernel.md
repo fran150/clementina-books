@@ -96,8 +96,9 @@ change; print a carriage return before going back to `PRINT`.
 
 ### KERN_SET_BACKDROP ($0427)
 
-Sets the screen's backdrop to the ink color of palette A, as BASIC's `BCOLOR`
-does.
+Sets the screen's backdrop to one palette color. A picks it: the color index
+in bits 0-2 and the palette bank in bits 3-6. BASIC's `BCOLOR n` passes
+`n*8+1`, the ink color of palette *n*. X and Y are preserved.
 
 ## Keys
 
@@ -137,7 +138,10 @@ The full-screen editor that BASIC reads its lines through. The first call
 lets the user edit the screen until Return, then returns the first character
 of the line under the cursor; each later call returns the next character, and
 a `$0D` ends the line. A program that wants a line typed in the same way as
-BASIC's `INPUT` calls it until it returns `$0D`.
+BASIC's `INPUT` calls it until it returns `$0D`. If the user presses Ctrl-C
+instead of finishing the line, the first call returns `$03` with
+`EDIT_STATE` (`$0377`) still 0; while it hands out a line, `EDIT_STATE` is 1,
+so a `$03` tile typed into the line can't be mistaken for it.
 
 ## Loading and starting
 
@@ -155,7 +159,9 @@ or jumps to it. It is what `BLOAD` and `BRUN` use. Before calling it:
   jumping, put in `KTMP` (`$F2-$F3`) the address to jump to, or 0 for the first
   byte loaded.
 
-The copy runs entirely inside the kernel, so the file may overwrite BASIC. A
+It reads the file through MIA's file slot 15, BASIC's file number 16, which
+must not be open. The copy runs entirely inside the kernel, so the file may
+overwrite BASIC. A
 returning load maps the bank that was mapped before; a jump maps bank A and
 enables interrupts. Errors found before the first byte is written, such as a
 missing file, go to BASIC's `?FILE I/O ERROR`, so a program that has replaced

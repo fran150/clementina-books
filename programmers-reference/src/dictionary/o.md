@@ -160,7 +160,8 @@ once, each with its own position.
 | `UPDATE` | Reading and writing, from the start. | Created if it does not exist; not emptied. |
 
 A missing file opened for `INPUT`, or a file number that is already open,
-gives `?FILE I/O ERROR`. `LOAD` and `SAVE` use file number 16 themselves.
+gives `?FILE I/O ERROR`. `LOAD`, `SAVE`, `BLOAD`, `BSAVE` and `BRUN` use file
+number 16 themselves.
 
 ```basic
 10 OPEN "ABC.TXT" FOR OUTPUT AS #1

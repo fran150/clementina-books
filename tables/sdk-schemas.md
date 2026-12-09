@@ -325,6 +325,9 @@
 | `filter.cutoff` | integer | yes | 0 to 20000 |
 | `filter.resonance` | integer | yes | 0 to 255 |
 | `filter.mode` | integer | yes | 1 to 7 |
+| `filter.sweep` | array of object |  | at most 4096 items |
+| `filter.sweep[].step` | integer | yes | 0 to 4095 |
+| `filter.sweep[].cutoff` | integer | yes | 0 to 20000 |
 <!-- ANCHOR_END: song -->
 
 <!-- ANCHOR: data -->
@@ -366,6 +369,8 @@
 | `steps[kind=basic].length` | integer | yes | 2 to 65535 ($FFFF) |
 | `steps[kind=memoryTop].kind` | string | yes | always `"memoryTop"` |
 | `steps[kind=memoryTop].address` | integer | yes | 5632 ($1600) to 49152 ($C000) |
+| `steps[kind=audioVersion].kind` | string | yes | always `"audioVersion"` |
+| `steps[kind=audioVersion].version` | integer | yes | 1 to 255 |
 | `steps[kind=speed].kind` | string | yes | always `"speed"` |
 | `steps[kind=speed].hz` | integer | yes | 1 to 8000000 ($7A1200) |
 <!-- ANCHOR_END: load-plan -->

@@ -13,10 +13,9 @@ line. `Q` leaves it and returns to BASIC's `READY.`, with the program and its
 variables untouched: WozMon keeps its own variables at `$E8-$EF`, out of
 BASIC's way. Machine code can enter it with `JMP KERN_WOZMON` (`$0424`).
 
-Type addresses and bytes in hex, with **capital** letters: WozMon does not
-read `a`-`f` as hex digits, and a lowercase letter ends the address early, so
-`2f0: 1` would write to address `$0002`. Each line ends with Return. `_` rubs
-out the last character and Esc cancels the line.
+Type addresses and bytes in hex. Letters can be typed in either case:
+WozMon reads them as capitals and shows them that way. Each line ends with
+Return. `_` or Delete rubs out the last character and Esc cancels the line.
 
 ## Commands
 
@@ -30,8 +29,10 @@ out the last character and Esc cancels the line.
 | `R` | Run the code at the last address shown. |
 | `Q` | Return to BASIC. |
 
-Several commands can share a line: `280: A9 41 280.281` stores two bytes and
-shows them again.
+Several commands can share a line: `280 290.297` shows the byte at `$0280`,
+then the block `$0290-$0297`. After a `:`, though, every number up to the next
+`.` is stored: `280: A9 41 280.281` stores `A9` and `41`, then `80`, the low
+byte of `280`, at `$0282`. Show what was stored on a line of its own.
 
 ## A session
 
@@ -87,7 +88,7 @@ a key from the keyboard queue.
 ## WozMon and the input line
 
 WozMon reads its line one key at a time, not through the screen editor, so
-the cursor keys do not edit a line in WozMon, and a line ends at 127
-characters. It uses the same input buffer as BASIC, at `$0200`, so code stored
+the cursor keys do not edit a line in WozMon, and typing past 127
+characters cancels the line, as Esc does. It uses the same input buffer as BASIC, at `$0200`, so code stored
 there is overwritten by the next line typed. `$0280-$02F7` is safe, as are
 the places in [Mixing BASIC and machine language](mixing.md).

@@ -43,7 +43,7 @@ and run `CLEAR`, first thing in the program:
 ```
 
 ```text
- 19267
+ 18817
 ```
 
 This gives `$B000-$BFFF`, 4 KiB, to machine code until the next cold start.

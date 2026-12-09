@@ -260,8 +260,9 @@ from an offset, or a rectangle, rows of the same length a fixed distance apart
 in the file and in MIA RAM. It uses the `PART_*` fields and `TRANSFER_LEN` as
 the length of a row.
 
-The kernel's `KERN_LOAD` builds on the first: it loads a PRG file into MIA RAM
-and copies it to the 6502's memory ([The kernel](../ml/kernel.md)).
+The kernel's `KERN_LOAD` does not use them: it reads a PRG file through file
+slot 15 with `MIA_CMD_FS_READ`, a chunk at a time, and copies each chunk into
+the 6502's memory ([The kernel](../ml/kernel.md)).
 
 ## Directories and file management
 

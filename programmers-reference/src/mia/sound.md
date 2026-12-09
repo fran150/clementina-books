@@ -124,9 +124,9 @@ index so the writes start at byte 0. That is nine stores for a note on or a
 note off. Selecting the index again before each write is what puts it back at
 the start: the voice index wraps after 16 bytes, not 9.
 
-Bytes copied into the block with `MIA_CMD_COPY_INDEXES` reach RAM but not the
-running sound. After such a copy, stop sound and start it again, which takes
-the voices from RAM.
+Bytes copied into the block with `MIA_CMD_COPY_INDEXES`, or loaded into it
+from a file, reach the running sound too, as if the 6502 had written each one.
+That is how BASIC's `MCOPY` can set a whole voice at once.
 
 ## The sequencer
 

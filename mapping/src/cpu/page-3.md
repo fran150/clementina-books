@@ -79,8 +79,8 @@ BASIC.
 - **`EDIT_RS` to `EDIT_LL` (`$037A-$037D`)** are scratch for finding the
   logical line and for insert and delete.
 - **`EDIT_MODE` (`$03D0`)** is the glyph mode, 0-2. In modes 1 and 2 the keys
-  type tiles from the upper half of the character set; `ESC M` steps the
-  mode. [Character set and palette](../appendix/charset-palette.md) shows
+  type other tiles of the character set, the key's code plus `$60` or `$C0`;
+  `ESC M` steps the mode. [Character set and palette](../appendix/charset-palette.md) shows
   which key types which tile.
 - **`EDIT_PAINT` (`$03D1`)** is nonzero while Paint mode is on, and
   **`EDIT_CMD_PENDING` (`$03D2`)** between `ESC` and its command key.
@@ -97,7 +97,7 @@ belong to BASIC:
   ([BASIC's workspace](basic-workspace.md#program-lines) shows where).
   Statements that never run while a line is being entered reuse parts of it:
   `LIST` keeps a pointer at `$03D3-$03D4`, and `TRACK`, `BAND`, `VTAKE` and
-  `VGIVE` use `$03D3-$03F9` for their own work.
+  `VGIVE` use `$03D3-$03FB` for their own work.
 - **`BASIC_DEFAULT_ATTR` (`$03FD`)** is the attribute `COLOR`, `FLIPX`, `FLIPY`
   and `ALT` set for BASIC's output.
 - **`BASIC_STYLE_MASK` (`$03FE`)** says which attribute bits `STYLE n`

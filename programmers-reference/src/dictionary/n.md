@@ -95,8 +95,8 @@ middle C, and 57 is the A above it, 440 Hz.
 `NOTE` always starts a new note: the envelope starts again from its attack and
 the waveform from its start, even if the voice was already sounding. The
 note sounds until `GATE voice,0` releases it. To change the pitch of a
-sounding note without a new attack, use `FREQ`. Sync and ring modulation set
-with `MPOKE` stay on ([Sound](../basic/sound.md#the-sids-sound)).
+sounding note without a new attack, use `FREQ`. The modulation `MOD` sets
+stays on ([Sound](../basic/sound.md#the-sids-sound)).
 
 | Argument | Range | Meaning |
 | --- | --- | --- |

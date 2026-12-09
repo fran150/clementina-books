@@ -29,9 +29,9 @@ The default palette gives these ink colors:
 | 1 | Red | 9 | Black |
 | 2 | Orange | 10 | Gray |
 | 3 | Yellow | 11 | Light gray |
-| 4 | Green | 12 | Dark red |
+| 4 | Green | 12 | Brown |
 | 5 | Cyan | 13 | Dark green |
-| 6 | Blue, the backdrop color | 14 | Blue |
+| 6 | Blue, the backdrop color | 14 | Light blue |
 | 7 | Violet | 15 | White |
 
 Palette 6 is the color of the default backdrop, so text in it is invisible
@@ -58,9 +58,9 @@ The keys are not case-sensitive. The cursor shows the pen: it takes the pen's
 color and flips, and changes shape for reverse and for the glyph set. The pen
 stays as set until Esc Space or a cold start.
 
-A program can set the editor pen too. It is the byte `TEXT_ATTR` at `$0302`,
-so `POKE $0302,5` makes what the user types next cyan. That is handy
-before an `INPUT`.
+A program can set the editor pen too. It is the byte `EDITOR_PEN` at
+`$0304`, so `POKE $0304,5` makes what the user types next cyan. That is
+handy before an `INPUT`.
 
 ### Glyph sets
 

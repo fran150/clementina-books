@@ -299,9 +299,9 @@ and does not change the color of what you type.
 | 1 | Red | 9 | Black |
 | 2 | Orange | 10 | Gray |
 | 3 | Yellow | 11 | Light gray |
-| 4 | Green | 12 | Dark red |
+| 4 | Green | 12 | Brown |
 | 5 | Cyan | 13 | Dark green |
-| 6 | Blue (the backdrop) | 14 | Blue |
+| 6 | Blue (the backdrop) | 14 | Light blue |
 | 7 | Violet | 15 | White |
 
 ```basic
@@ -432,6 +432,7 @@ a track, and goes back to 0 after 65535.
 
 A program can use it to act at a point in the music:
 
+<!-- example: cycles=8000000 -->
 ```basic
 10 SNDON: WAVE 0,64: ADSR 0,0,8,12,6
 20 TRACK 0,"T120 L8 O4 C D E F G A B > C"

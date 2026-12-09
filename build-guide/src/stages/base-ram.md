@@ -194,8 +194,7 @@ added.
 2. On your computer, start the video client with MIA's address from stage 2:
 
    ```bash
-   cd clementina-video-client
-   go run ./cmd/clementina-video-client --server 192.168.1.50:6502
+   clementina-video-client --server 192.168.1.50:6502
    ```
 
 3. Press RESET. The screen shows:
@@ -208,7 +207,7 @@ added.
    READY.
    ```
 
-The kernel, WozMon and BASIC now sit in RAM from `$0400` to about `$6400`,
+The kernel, WozMon and BASIC now sit in RAM from `$0400` to about `$6600`,
 copied there by the loader, and the kernel runs from them. The cursor
 doesn't blink yet: the VIA makes the blink, in stage 8.
 

@@ -302,7 +302,8 @@ Bytes from `$8000` up go to the bank `BANK` selects, and a file that runs
 past `$BFFF` continues into the next bank. `BLOAD` does not check what it
 overwrites: a file loaded over BASIC wrecks the program in memory or BASIC
 itself. A file whose own address is `$C000` or above gives
-`?FILE I/O ERROR`.
+`?FILE I/O ERROR`. `BLOAD` uses file number 16 while it works, so leave it
+closed.
 
 ```basic
 10 FOR I=0 TO 7: POKE $0280+I,I*3: NEXT
@@ -354,7 +355,7 @@ Loads a PRG file at the address in its header, like `BLOAD`, then jumps to
 it. It jumps to *run*, or to the first byte loaded when *run* is 0 or left
 out. BASIC does not come back: the machine code may use any memory, even
 BASIC's own. To return to the `READY.` prompt it jumps to the kernel's warm
-start, `$0403`.
+start, `$0403`. Like `BLOAD`, it uses file number 16 while it loads.
 
 | Argument | Range | Meaning |
 | --- | --- | --- |
@@ -402,6 +403,7 @@ data. An existing file is replaced.
  18
 ```
 
-The file is two bytes longer than the data because of its header.
+The file is two bytes longer than the data because of its header. `BSAVE`
+uses file number 16 while it works, so leave it closed.
 
 See also: [BLOAD](#bload), [BANK](#bank), [Files and the SD card](../basic/files.md).

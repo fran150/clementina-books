@@ -60,6 +60,4 @@ The W65C02S has no illegal opcodes. Each of the 44 unused opcodes acts as a NOP 
 | $DC, $FC | 3 | 4 |
 | $5C | 3 | 8 |
 
-Apart from WAI ($CB) and STP ($DB), the x3 and xB columns are one-byte, one-cycle NOPs. Do not use any unused opcode in a program.
-
-Clementina's emulator treats every unused opcode as a one-byte, two-cycle NOP, the same as $EA. A program that runs an unused opcode with operand bytes can therefore behave differently in the emulator and on the real machine.
+Apart from WAI ($CB) and STP ($DB), the x3 and xB columns are one-byte, one-cycle NOPs. The emulator runs each unused opcode the same way. Do not use any unused opcode in a program.

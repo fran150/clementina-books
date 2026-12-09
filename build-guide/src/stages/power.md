@@ -98,7 +98,7 @@ Leave these Pico pins unconnected, as on the PCB: 30 (RUN), 34 (GP28),
    computer, and let go. A drive called `RP2350` appears. Measure + against
    GND right away: 3.2-3.4 V. Unplug at once if it's much lower or the Pico
    gets warm.
-3. Copy `build/mia.uf2` onto it. The Pico restarts with MIA's firmware.
+3. Copy `mia.uf2` onto it. The Pico restarts with MIA's firmware.
 4. Open the Pico's serial port in your terminal: `/dev/ttyACM0` on Linux,
    `/dev/tty.usbmodem…` on macOS, a `COM` port on Windows. For example,
    `screen /dev/ttyACM0 115200`. Press RETURN to get MIA's `>` prompt.

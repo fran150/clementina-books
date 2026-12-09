@@ -195,6 +195,9 @@ Returns the next character of a logical line collected by the screen
 editor, ending with carriage return. The editor can recover text from the
 cursor's screen row, including a wrapped line, rather than only taking
 fresh keystrokes. BASIC uses repeated calls here to obtain its input line.
+Ctrl-C gives up the line: the call returns `$03` with `EDIT_STATE` (`$0377`)
+still 0, which a `$03` tile from the line, handed out with `EDIT_STATE` 1,
+never is.
 
 ### 1057　　$0421　　KERN_CHROUT_GLYPH
 
@@ -213,8 +216,9 @@ than returning directly to the instruction after `JSR`.
 
 ### 1063　　$0427　　KERN_SET_BACKDROP
 
-Sets the backdrop color selector from `A`. The backdrop is the color drawn
-behind all background, sprite and overlay pixels. It does not change the
+Sets the backdrop color selector from `A`: the color index in bits 0-2 and
+the palette bank in bits 3-6. The backdrop is the color drawn behind all
+background, sprite and overlay pixels. It does not change the
 contents of a palette or any individual screen cell.
 
 ### 1066　　$042A　　KERN_IRQ

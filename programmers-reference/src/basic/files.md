@@ -105,9 +105,9 @@ The modes:
 | `APPEND` | Writing at the end. | Created if it does not exist. |
 | `UPDATE` | Reading and writing, from the start. | Created if it does not exist; not emptied. |
 
-A file number that is already open gives `?FILE I/O ERROR`. `LOAD` and `SAVE`
-use file number 16 themselves, so a program that loads or saves should leave
-it closed.
+A file number that is already open gives `?FILE I/O ERROR`. `LOAD`, `SAVE`,
+`BLOAD`, `BSAVE` and `BRUN` use file number 16 themselves, so a program that
+uses them should leave it closed.
 
 This program writes a string to a file, then reads it back:
 

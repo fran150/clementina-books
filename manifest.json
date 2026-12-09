@@ -1,13 +1,13 @@
 {
   "purpose": "Reference commit per repository: the last commit of each repo's main branch that the books were reviewed against. A regeneration reviews git log and diff from each commit to main, updates the books, then advances the commit.",
-  "reviewedAt": "2026-10-18",
+  "reviewedAt": "2026-12-09",
   "repositories": [
-    { "name": "clementina-6502", "repository": "fran150/clementina-6502", "branch": "main", "commit": "7dfccea2e7772f3791e9f0842abe1719408290c9", "role": "emulator" },
-    { "name": "clementina-mia", "repository": "fran150/clementina-mia", "branch": "main", "commit": "5854e8ac298bff7818ab06b995f141863cdb45c9", "role": "MIA firmware (Raspberry Pi Pico 2)" },
-    { "name": "clementina-rom", "repository": "fran150/clementina-rom", "branch": "main", "commit": "9f52c33fafc7bf56b48dde2188af22520eaa9161", "role": "kernel, BASIC, WozMon" },
-    { "name": "clementina-sdk", "repository": "fran150/clementina-sdk", "branch": "main", "commit": "b81bbde1d830863af79f25646471a532286f915d", "role": "developer contract (specs/*.json), tools, VS Code extension" },
-    { "name": "clementina-studio", "repository": "fran150/clementina-studio", "branch": "main", "commit": "4afcc94b15e78d1b42e13c3eb90e42ea8ecabc4d", "role": "asset authoring tool" },
-    { "name": "clementina-video-client", "repository": "fran150/clementina-video-client", "branch": "main", "commit": "d3ebde6b09a5ba0598b57f9ab7de86f65647e8a7", "role": "host display and input client" },
+    { "name": "clementina-6502", "repository": "fran150/clementina-6502", "branch": "main", "commit": "fb12c71e5a836b15eae6c6c3aa42b963c569002c", "role": "emulator" },
+    { "name": "clementina-mia", "repository": "fran150/clementina-mia", "branch": "main", "commit": "8973103ca81fd03450766296dadc0a6dc1cd3544", "role": "MIA firmware (Raspberry Pi Pico 2)" },
+    { "name": "clementina-rom", "repository": "fran150/clementina-rom", "branch": "main", "commit": "58148c76a5a3ddc1c810d5993369903710c6f0ac", "role": "kernel, BASIC, WozMon" },
+    { "name": "clementina-sdk", "repository": "fran150/clementina-sdk", "branch": "main", "commit": "1eba1e9b6515d0e655abde78f5254b0f5abcbe87", "role": "developer contract (specs/*.json), tools, VS Code extension" },
+    { "name": "clementina-studio", "repository": "fran150/clementina-studio", "branch": "main", "commit": "f0a98d07c623963125af15f5bdf3fd66eb787664", "role": "asset authoring tool" },
+    { "name": "clementina-video-client", "repository": "fran150/clementina-video-client", "branch": "main", "commit": "7ce61f6675f43b62329a95f2a433411ee16ae4ae", "role": "host display and input client" },
     { "name": "clementina-hardware", "repository": "fran150/clementina-hardware", "branch": "main", "commit": "95e4852e25e259d1704ed6bcb1e8d44f5d9603b3", "role": "KiCad schematic, board and BOM" }
   ]
 }

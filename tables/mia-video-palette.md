@@ -18,7 +18,7 @@ MIA's `clementina-text` palette, loaded into palette RAM when video starts. Colo
 | 9 | black | `$0000` | `#000000` | `$1A1F` `$0000` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |
 | 10 | gray | `$8410` | `#848284` | `$1A1F` `$8410` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |
 | 11 | light gray | `$C618` | `#C5C2C5` | `$1A1F` `$C618` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |
-| 12 | dark red / brown | `$7920` | `#7B2400` | `$1A1F` `$7920` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |
+| 12 | brown | `$7920` | `#7B2400` | `$1A1F` `$7920` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |
 | 13 | dark green | `$03E0` | `#007D00` | `$1A1F` `$03E0` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |
-| 14 | blue | `$6AFF` | `#6B5DFF` | `$1A1F` `$6AFF` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |
+| 14 | light blue | `$6AFF` | `#6B5DFF` | `$1A1F` `$6AFF` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |
 | 15 | white | `$FFFF` | `#FFFFFF` | `$1A1F` `$FFFF` `$FFFF` `$F800` `$FC60` `$FEC0` `$07E0` `$075F` |

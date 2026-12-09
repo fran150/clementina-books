@@ -169,9 +169,8 @@ NEW
 ```
 
 Each key press borrows the bass voice for a noise burst (`WAVE 1,128`) and
-then gives it back. `GET` waits for a key, and while it waits it takes
-`Ctrl+C` as an ordinary key, so the program offers Q to quit; `END` stops
-the music too.
+then gives it back. Q quits with `END`, which stops the music too, and so
+does `Ctrl+C`.
 
 `PLAYING(voice)` is 1 while a voice's tune is playing, so a program can wait
 for a tune to end: `IF PLAYING(0) THEN ...`.

@@ -88,7 +88,8 @@ with no header.
  1  6
 ```
 
-A file that does not exist gives `?FILE I/O ERROR`.
+A file that does not exist, or an address past MIA's memory, gives
+`?FILE I/O ERROR`.
 
 See also: [MIASAVE](#miasave), [CHRLOAD](c.md#chrload),
 [MIA memory](../basic/mia-memory.md), [Files and the SD card](../basic/files.md).
@@ -116,6 +117,9 @@ is created, or replaced if it exists.
 ```text
  65  66  65  65
 ```
+
+A block that runs past MIA's memory, at `$3FFFF`, gives `?FILE I/O ERROR` and
+writes no file.
 
 See also: [MIALOAD](#miaload), [CHRSAVE](c.md#chrsave),
 [Files and the SD card](../basic/files.md).

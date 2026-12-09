@@ -68,6 +68,14 @@ what Studio and other editors need but the machine doesn't:
 
 Neither reaches the machine.
 
+Studio makes a tileset's tiles from **drawings**: pictures with frames, kept
+in `assets/drawings/`. A drawing is Studio's file, not one the build reads.
+Each drawing names the tileset it packs into, and every inked 8×8 cell
+becomes a tile, reusing one that already holds the same pixels, mirrored or
+not. Each cell remembers its tile, so editing a drawing keeps tile numbers,
+and the shapes, maps and stamps using them show the change. Edit the
+drawings, not the CHR bytes ([Making assets in Studio](studio.md#drawings)).
+
 Sprites read one CHR bank, set by `SPRBANK`. Backgrounds and the overlay
 each read two, a primary and an alternate, chosen per cell.
 
@@ -98,6 +106,35 @@ scrolls. The library's `DrawColumn`, `DrawRow` and partial-load routines help
 with this ([The Clementina library](../building/runtime.md)).
 
 Color 0 of a background tile is a real color, drawn in the cell's palette.
+
+A background that a game scrolls as a level, a *map*, may also carry three
+layers, all in map pixels:
+
+- **`boxes`**: collision boxes, each with a *hit type*. The build turns them
+  into a grid of hit types, one byte per 8×8 cell, which the library's
+  `MapProbe` and `MapHits` read. A cell gets the types of every box that
+  touches it.
+- **`objects`**: things the game places, such as enemies or items: an `id`, a
+  `type` (the build numbers types as `OBJ_<TYPE>`), a point `x`, `y` and an
+  optional byte `value` the game interprets. `NextSpawn` hands them to the
+  game as they come into view.
+- **`regions`**: named rectangles, such as rooms, camera bounds or goals.
+  The build numbers them `MAP_<MAP>_<REGION>`, at most 31 per map.
+
+A hit type is a name of lowercase letters, digits and `_`, up to 16
+characters. A project uses at most eight: the build numbers the names it
+finds on shapes, maps and stamps in alphabetical order as the bits of a
+byte, `HIT_<NAME>`, so one test can ask about several (`and #HIT_SOLID |
+HIT_ICE`).
+
+## Stamps
+
+**A stamp** is a reusable group of background cells, 1-40 × 1-25, drawn from
+a primary and an alternate tileset like a background, with optional
+collision boxes in its own pixels. Studio paints maps with stamps, copying
+their cells and boxes into the map. A game can also place one while it runs
+with `MapStamp`, which writes its cells, and its boxes' hit types into the
+map's grid.
 
 ## The overlay
 
@@ -139,9 +176,16 @@ Y offset from the origin, a palette bank and flips:
 - X ranges from -512 to 511 and Y from -256 to 255, the hardware's range for
   a sprite's position.
 
+A shape may carry up to eight **hitboxes**: rectangles in pixels from its
+origin, each with a hit type (`body`, `hammer`). An animation frame uses its
+shape's boxes, mirrored with the frame and the actor. The game tests them
+with `ActorHits` and `ActorMapHits` ([The Clementina
+library](../building/runtime.md#actors-and-hitboxes)).
+
 The canvas fields (`canvasPixelWidth`, `canvasPixelHeight`, `originAnchor`,
 `originX`, `originY`) record how the shape was laid out in Studio. They
-don't change what is drawn.
+don't change what is drawn. A sprite drawing makes its shapes and
+animations itself ([Making assets in Studio](studio.md#drawings)).
 
 ## Animations
 
@@ -209,6 +253,10 @@ bar arrange the editor's grid. An optional `filter` holds the `cutoff` in Hz
 (0-20,000), the `resonance` (0-255) and the `mode` (1 low-pass, 2 band-pass,
 4 high-pass, added together); the song sets it when it starts if any of its
 instruments go through the filter, low-pass at 2,000 Hz when it has none.
+The filter's optional `sweep` is its cutoff lane: points `{step, cutoff}` in
+step order. The cutoff holds until the first point, glides from point to
+point and holds the last; the build sets it on the voice that carries the
+filter, splitting that voice's notes there without a new attack.
 
 Each voice has its own pan (-64 left to 63 right) and notes. A note names an
 instrument and has a start step, length and pitch (0-95, from C0 to B7).

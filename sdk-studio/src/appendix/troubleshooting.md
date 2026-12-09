@@ -88,6 +88,12 @@ mode, Ctrl+M or F1 goes back to normal mode.
 on the emulated card are case-sensitive. Type them as they are on disk:
 `RUN "BOOT.BAS"`, not `RUN "boot.bas"`.
 
+**`THIS NEEDS NEWER MIA FIRMWARE.` when the game starts.** The game has
+songs or sounds made for MIA's audio layout 3, and the board's (or the
+emulator's) firmware is older. Flash the current MIA firmware, or update the
+emulator. `PlaySong` and `PlaySound` fail with `cl_error` 7 for the same
+reason.
+
 **The game's assets fail to load (`cl_error` 3).** The library loads from
 the current folder. Start the game from its own folder (`--sd build/sd` in the
 emulator), and copy the contents of `build/sd`, not the folder, to the card.
