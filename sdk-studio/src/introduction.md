@@ -38,7 +38,7 @@ organize a project, make assets, build a program, and run, debug and test it.
 | *Clementina User's Manual* | Setting up the machine and the video client; first steps in BASIC. |
 | *Clementina Programmer's Reference Guide* | Every BASIC keyword; 65C02 machine language; programming MIA (index windows, commands, interrupts). |
 | *Mapping Clementina* | What lives at each address of the 6502's 64 KiB and of MIA's 256 KiB, and who owns it. |
-| *Clementina Hardware & MIA Technical Reference* | The board, the bus, the MIA firmware, and the video and input network protocols. |
+| *Building Clementina* | Building the machine on breadboards, one checked stage at a time. |
 
 This book links to *Mapping Clementina* whenever it names an address. The
 links point at the book's source files in this repository, so they work when

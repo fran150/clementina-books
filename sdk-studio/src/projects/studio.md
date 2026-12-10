@@ -189,7 +189,10 @@ together.
 
 The overlay editor shows the fixed 40×25 grid and its primary and alternate
 tilesets. The tile picker on the left shows either tileset. Click a tile to
-make it the stamp, or drag to select a rectangle of tiles.
+make it the stamp, or drag to select a rectangle of tiles. The **Drawings**
+list under it holds the drawings packed into that tileset: click one to
+paint it whole, each tile flipped and in the bank it was drawn in. Cells the
+drawing leaves blank keep what is under them.
 
 The pencil places the stamp. Fill, rectangle and eraser work one tile at a
 time. The palette dock chooses the stamp's bank.
@@ -238,8 +241,9 @@ background.
 ## Shapes
 
 A sprite drawing makes its own shapes. To build one by hand, create a shape
-and choose its tileset. Pick tiles from the map, then place them around the
-origin with the Place tiles tool. Drag sprites to move them, or use the
+and choose its tileset. Pick tiles from the map, or a drawing from the
+**Drawings** list to place it whole, then place them around the origin with
+the Place tiles tool. Drag sprites to move them, or use the
 arrow keys to nudge them one pixel. The **Hitboxes** panel holds up to
 eight boxes, in pixels from the origin, each with a hit type.
 

@@ -107,6 +107,7 @@ searches your `includeDirectories` first, then that folder:
 | --- | --- |
 | `KERN_COLDSTART` … `KERN_SETTIM` | The kernel's jump table at `$0400`: the only kernel addresses that never move. |
 | `BAS_CHKCOM` … `BAS_LINPRT` | BASIC's entries in the jump table, for machine code called from BASIC. |
+| `KERN_VERSION` | `$044E`, three bytes after the jump table: the ROM's version, major, minor and patch. Read them; never `JSR` there. |
 | `ZP_FREE_START`, `ZP_FREE_END` | `$98` and `$DF`, the zero page programs own. |
 | `CLOCK_SNAPSHOT`, `CLOCK_MS`, `CLOCK_60HZ`, `CLOCK_VERSION` | Where `KERN_RDTIM` copies MIA's clock. |
 | `VIA_ORB` … `VIA_ORA_NH` | The VIA's registers at `$C000`. |

@@ -4,7 +4,7 @@ From the end of the image up to `$BFFF`
 
 BASIC keeps a program and its data in one block of RAM, from the first byte
 after the image up to `$BFFF`, the last byte below the I/O area. In the build
-this book describes that is `$6655-$BFFF`, 22,955 bytes; the ROM's `make`
+this book describes that is `$6658-$BFFF`, 22,952 bytes; the ROM's `make`
 prints the figure for each build. The block crosses `$8000`, so its top
 16 KiB is extended RAM bank 0 ([Extended RAM](extended-ram.md)).
 
@@ -149,7 +149,7 @@ These range boundaries identify where the workspace sits, not fixed
 addresses for individual variables. The zero-page pointers above locate
 its parts at any moment.
 
-### 26197–32767　　$6655–$7FFF　　BASIC workspace in base RAM
+### 26200–32767　　$6658–$7FFF　　BASIC workspace in base RAM
 
 The workspace starts immediately after the resident image in this build.
 Program lines grow upward from its first byte. Variables and arrays follow

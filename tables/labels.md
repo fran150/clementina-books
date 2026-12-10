@@ -165,6 +165,7 @@ Every name the specs give an address, id or offset, in alphabetical order. CPU a
 | `KERN_RDTIM` | `$0430` | CPU |
 | `KERN_SET_BACKDROP` | `$0427` | CPU |
 | `KERN_SETTIM` | `$0433` | CPU |
+| `KERN_VERSION` | `$044E` | CPU |
 | `KERN_WARMSTART` | `$0403` | CPU |
 | `KERN_WOZMON` | `$0424` | CPU |
 | `KEYBOARD_BITMAP` | `$11000-$1101F` | MIA RAM |

@@ -114,12 +114,6 @@
 | `chr` | array of integer | yes | exactly 6144 items; each 0 to 255 |
 | `authoring` | object | yes |  |
 | `authoring.tilePaletteBanks` | array of integer | yes | exactly 256 items; each 0 to 15 |
-| `authoring.compositions` | array of object | yes |  |
-| `authoring.compositions[].name` | string | yes | 1 to 64 characters |
-| `authoring.compositions[].x` | integer | yes | 0 to 15 |
-| `authoring.compositions[].y` | integer | yes | 0 to 15 |
-| `authoring.compositions[].width` | integer | yes | 1 to 16 |
-| `authoring.compositions[].height` | integer | yes | 1 to 16 |
 <!-- ANCHOR_END: tileset -->
 
 <!-- ANCHOR: background -->

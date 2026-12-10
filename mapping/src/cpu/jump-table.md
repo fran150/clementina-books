@@ -1,16 +1,17 @@
 # The kernel jump table
 
-`$0400-$044D` (1024-1101)
+`$0400-$0450` (1024-1104)
 
-The jump table is the kernel's fixed interface. Each entry is a three-byte
-`JMP` to a routine, and the entries never move: a program calls
+The jump table is the kernel's fixed interface. Each entry is three bytes, a
+`JMP` to a routine (except the last, which holds the ROM's version), and the
+entries never move: a program calls
 `KERN_CHROUT` at `$0406` today and in every later build, wherever the routine
 behind it ends up. Everything else in the kernel, BASIC and WozMon moves
 from build to build, so programs call the system only through this table.
 
 The table is the first thing in the loaded image, so it always starts at
-`$0400`. It has 26 entries: 18 kernel calls (`KERN_`) and, at the end, 8
-entries into BASIC (`BAS_`).
+`$0400`. It has 27 entries: 18 kernel calls (`KERN_`), 8 entries into BASIC
+(`BAS_`) and the ROM's version (`KERN_VERSION`).
 
 ## How the table grows
 
@@ -307,3 +308,18 @@ Prints the unsigned 16-bit value whose high byte is in `A` and low byte in
 `X` as decimal text. It uses the leading space BASIC's `PRINT` uses before
 a positive number. This lets machine code display a number without its
 own decimal conversion routine.
+
+### 1102　　$044E　　KERN_VERSION
+
+Not a call: three bytes holding the version of the ROM the machine runs,
+major, minor and patch. ROM 0.1.0 holds 0, 1 and 0. From BASIC:
+
+```basic
+PRINT PEEK($44E);PEEK($44F);PEEK($450)
+```
+
+```text
+ 0  1  0
+```
+
+MIA prints the same version when it starts and in its `status` summary.

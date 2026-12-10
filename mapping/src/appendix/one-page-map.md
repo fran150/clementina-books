@@ -12,8 +12,8 @@ $0200-$027F  Line input buffer (BASIC, WozMon)
 $0280-$02F7  Free for programs (120 bytes)
 $02F8-$02FF  Clock snapshot
 $0300-$03FF  Kernel, editor and BASIC variables
-$0400-$044D  Kernel jump table (fixed)
-$044E-...    DIR_NAME_BUF, kernel, WozMon: all below $1600
+$0400-$0450  Kernel jump table and ROM version (fixed)
+$0451-...    DIR_NAME_BUF, kernel, WozMon: all below $1600
 ...-$BFFF    BASIC, then BASIC's workspace: program, variables,
              arrays, free memory, strings
 $8000-$BFFF  Extended RAM window: bank 0 while BASIC runs,

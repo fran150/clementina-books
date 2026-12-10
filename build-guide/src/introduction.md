@@ -102,6 +102,3 @@ pin of every chip, generated from the same netlist.
 - The *User's Manual* covers using the finished machine: the video client,
   BASIC, the SD card.
 - *Mapping Clementina* lists every address the CPU and MIA can see.
-- The *Hardware & MIA Technical Reference* explains why the board is
-  designed the way it is. This book only says what to wire and how to prove
-  it works.

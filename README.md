@@ -12,9 +12,7 @@ Read the current drafts at **[fran150.github.io/clementina-books](https://fran15
 3. **Mapping Clementina**: every address in the 6502's 64 KiB and in MIA's
    256 KiB RAM, plus the index, command and configuration spaces.
 4. **Clementina SDK & Studio Guide**: the SDK, Studio and the emulator.
-5. **Clementina Hardware & MIA Technical Reference**: the board, the bus and
-   the MIA firmware.
-6. **Building Clementina**: building the rev 1 machine on breadboards, one
+5. **Building Clementina**: building the rev 1 machine on breadboards, one
    checked stage at a time.
 
 ## Sources

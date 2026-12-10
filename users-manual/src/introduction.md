@@ -55,8 +55,8 @@ Clementina library go deeper:
 - **SDK & Studio Guide**: building programs and games on your computer with
   the Clementina SDK, drawing graphics and music in Clementina Studio, and
   the emulator as a development tool.
-- **Hardware & MIA Technical Reference**: the board, its chips and
-  connectors, building one, and how MIA works inside.
+- **Building Clementina**: building the machine yourself on breadboards,
+  one checked stage at a time.
 
 The manual describes the released machine software (MIA's firmware, the
 emulator and the video client) at the versions recorded in the library's

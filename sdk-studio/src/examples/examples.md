@@ -283,9 +283,9 @@ the build loads the palettes and tilesets before the program starts, and
 BASIC's sprite statements do the rest. This example moves a 16×16 ship with
 the arrow keys.
 
-The ship uses four tiles drawn in Studio: 0 and 1 on top, 16 and 17 below.
-The `Ship` composition keeps them together in the editor. The palette
-config puts text colors in bank 0 and the ship's colors in bank 1.
+The ship is a 16×16 drawing in Studio, `ship`, which packs into the
+tileset as four tiles: 1 and 2 on top, 3 and 4 below. The palette config
+puts text colors in bank 0 and the ship's colors in bank 1.
 `build.video` loads that config and the tileset:
 
 ```yaml
@@ -322,9 +322,9 @@ The program:
 80 IF KEYDOWN(79) THEN X=X+D:IF X>304 THEN X=304
 90 IF KEYDOWN(82) THEN Y=Y-D:IF Y<16 THEN Y=16
 100 IF KEYDOWN(81) THEN Y=Y+D:IF Y>184 THEN Y=184
-110 REM THE SHIP IS FOUR TILES: 0 AND 1 ON TOP, 16 AND 17 BELOW
-120 SPRITE 0,0,X,Y,1,0:SPRITE 1,1,X+8,Y,1,0
-130 SPRITE 2,16,X,Y+8,1,0:SPRITE 3,17,X+8,Y+8,1,0
+110 REM THE SHIP IS FOUR TILES: 1 AND 2 ON TOP, 3 AND 4 BELOW
+120 SPRITE 0,1,X,Y,1,0:SPRITE 1,2,X+8,Y,1,0
+130 SPRITE 2,3,X,Y+8,1,0:SPRITE 3,4,X+8,Y+8,1,0
 140 GOTO 60
 ```
 
@@ -338,8 +338,8 @@ The program:
   however long a pass of the loop takes.
 
 To recolor the ship, open the project in Studio, edit the palette, save
-and build again; the program doesn't change. Its tileset has no drawings,
-so Studio keeps its tiles as they are. [Graphics in a
+and build again; the program doesn't change. Redrawing it in the `ship`
+drawing keeps the four tile numbers, so the program still finds it. [Graphics in a
 BASIC program](../building/basic.md#graphics-in-a-basic-program) and
 [Before the program: `build.video`](../building/loading.md#before-the-program-buildvideo)
 have the details.
@@ -355,8 +355,9 @@ library](../building/runtime.md) shows the assembly that loads and uses
 them.
 
 Its assets are three palettes in one palette config (sky, ground and
-player), one tileset, the level, the player's shape and idle animation, two
-instruments, the song and the jump sound. `build.assets` names four slots
+player), one tileset packed from three drawings (the player, a star and the
+ground), the level, the player's shape and idle animation, which the player
+drawing makes as a sprite, two instruments, the song and the jump sound. `build.assets` names four slots
 in MIA RAM and says which assets go on the card and where each one loads:
 
 ```yaml

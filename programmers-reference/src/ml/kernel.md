@@ -14,7 +14,9 @@ address inside the kernel other than these.
 
 {{#include ../../../tables/kernel-abi.md}}
 
-The SDK's `clementina.inc` names every entry. The rest of this chapter
+The last entry, `KERN_VERSION`, is not a call: its three bytes are the ROM's
+version, so `PEEK($44E)` reads the major number. The SDK's `clementina.inc`
+names every entry. The rest of this chapter
 describes them, grouped by what they do. "Preserved" registers come back as
 they were; the others may change.
 

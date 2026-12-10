@@ -22,30 +22,30 @@ where the image ends.
 Only the jump table has a fixed address. Everything after it moves whenever
 the kernel or BASIC changes size, so these addresses are not an interface:
 programs reach the kernel through the jump table and never call into the
-image directly. In the build this book describes, the image is 25,173 bytes:
+image directly. In the build this book describes, the image is 25,176 bytes:
 
 | Range | Segment | Holds |
 | --- | --- | --- |
-| `$0400-$044D` | `JUMPTAB` | The jump table. |
-| `$044E-$0475` | `DIRBUF` | `DIR_NAME_BUF`. |
-| `$0476-$1495` | `KERNCODE` | The kernel's code. |
-| `$1496-$1504` | `RODATA` | The startup banner and its flag. |
-| `$1505-$15FC` | `WOZCODE` | WozMon. |
-| `$15FD-$6654` | `CODE` to `EXTRA` | BASIC: the interpreter, its keyword and error tables, `CHRGET`'s original copy, cold start and Clementina's own statements. |
+| `$0400-$0450` | `JUMPTAB` | The jump table and the ROM's version. |
+| `$0451-$0478` | `DIRBUF` | `DIR_NAME_BUF`. |
+| `$0479-$1498` | `KERNCODE` | The kernel's code. |
+| `$1499-$1507` | `RODATA` | The startup banner and its flag. |
+| `$1508-$15FF` | `WOZCODE` | WozMon. |
+| `$1600-$6657` | `CODE` to `EXTRA` | BASIC: the interpreter, its keyword and error tables, `CHRGET`'s original copy, cold start and Clementina's own statements. |
 
 The ROM's `make` prints the split for each build, and `build/kernel.map` and
 `build/kernel.lbl` give every segment and symbol:
 
 ```text
-Built build/kernel.bin (25173 bytes): kernel+wozmon $0400-0x15FC, basic 0x15FD-0x6654, heap 0x6655-$BFFF
+Built build/kernel.bin (25176 bytes): kernel+wozmon $0400-0x15FF, basic 0x1600-0x6657, heap 0x6658-$BFFF
 ```
 
 ## The kernel region: `$0400-$15FF`
 
 The jump table, `DIR_NAME_BUF`, the kernel and WozMon sit in a region that
 ends at `$15FF` however they grow; the build fails if they outgrow it.
-Today they end at `$15FC`, leaving 3 bytes. BASIC starts right after them,
-so the region's spare bytes don't go to waste.
+Today they fill it to the last byte. BASIC starts right after them, so the
+region never leaves bytes unused.
 
 The boundary matters to programs that replace BASIC. `KERN_LOAD`, the loader
 behind `BLOAD` and `BRUN`, runs from the kernel, so a file may overwrite
@@ -53,7 +53,7 @@ anything from `$1600` up, BASIC included, but nothing below it.
 
 ## `DIR_NAME_BUF`
 
-A 40-byte scratch buffer, `$044E-$0475` today, where `DIR` reads each
+A 40-byte scratch buffer, `$0451-$0478` today, where `DIR` reads each
 directory entry's name before printing it. BASIC declares it, but the build
 places it right after the jump table, inside the kernel region, so a program
 loaded over BASIC doesn't overwrite it. Nothing needs its contents to survive
@@ -117,21 +117,21 @@ Only the jump table at `$0400` is a stable calling interface. The other
 boundaries below describe the image size in this build and can move when
 the kernel or BASIC is rebuilt.
 
-### 1024–1101　　$0400–$044D　　JUMPTAB
+### 1024–1104　　$0400–$0450　　JUMPTAB
 
-The kernel's fixed entry points. Each three-byte slot jumps to a service
-routine elsewhere in the image, so programs call the slot rather than an
+The kernel's fixed entry points and, in the last slot, the ROM's version.
+Each other three-byte slot jumps to a service routine elsewhere in the image, so programs call the slot rather than an
 internal address that may change after a rebuild. The [jump table](jump-table.md)
 gives every entry and its calling convention.
 
-### 1102–1141　　$044E–$0475　　DIR_NAME_BUF
+### 1105–1144　　$0451–$0478　　DIR_NAME_BUF
 
 A 40-byte scratch area used while BASIC's `DIR` prints file names. Its
 contents have no meaning between directory operations. This location is
 specific to the current jump-table size; the buffer moves if more entry
 points are added.
 
-### 1142–5269　　$0476–$1495　　KERNCODE
+### 1145–5272　　$0479–$1498　　KERNCODE
 
 The resident kernel code, including console I/O, the screen editor,
 interrupt handling, MIA helpers and the file loader. It is RAM, but
@@ -139,19 +139,19 @@ overwriting it while BASIC or `KERN_LOAD` is in use can stop the system.
 Call its jump-table slots instead of branching to a current internal
 address.
 
-### 5270–5380　　$1496–$1504　　RODATA
+### 5273–5383　　$1499–$1507　　RODATA
 
 Read-only data in the image: the startup banner and its flag. It is stored in
 RAM because Clementina has no ROM, but the kernel expects its contents to
 remain intact. Its exact range follows the kernel code size.
 
-### 5381–5628　　$1505–$15FC　　WOZCODE
+### 5384–5631　　$1508–$15FF　　WOZCODE
 
 WozMon's machine code. BASIC's `MON` enters the monitor through the
 kernel interface; the monitor shares the line buffer at `$0200` and uses
 its own zero-page bytes. This code may move in another build.
 
-### 5629–26196　　$15FD–$6654　　BASIC image
+### 5632–26199　　$1600–$6657　　BASIC image
 
 The interpreter and its tables, followed by BASIC's cold-start code and
 Clementina-specific statements. BASIC's program text does not live here;

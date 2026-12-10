@@ -44,9 +44,8 @@ This book explains how to *use* the machine. Its companions cover the rest:
   debugging to the SDK book.
 - The ***Clementina User's Manual*** gets a new user from an empty table to
   the READY prompt.
-- The ***Hardware & MIA Technical Reference*** covers the board, the bus and
-  how MIA implements what this book describes, including the network
-  protocols the video client speaks.
+- ***Building Clementina*** builds the machine on breadboards, one checked
+  stage at a time.
 
 ## Conventions
 

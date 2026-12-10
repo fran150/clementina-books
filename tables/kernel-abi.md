@@ -30,5 +30,8 @@
 | `$0445` | `BAS_PTRGET` | Finds or creates the variable named at TXTPTR and returns its value's address in VARPNT, A (low) and Y (high). |
 | `$0448` | `BAS_ERROR` | Raises the BASIC error whose code is in X (basic.json errors): maps bank 0, prints it and returns to READY. |
 | `$044B` | `BAS_LINPRT` | Prints A (high) and X (low) as an unsigned decimal, with PRINT's leading space. |
+| `$044E` | `KERN_VERSION` | Three bytes of data, not a call: the ROM's version as major, minor and patch. |
 
 The `BAS_` entries jump to BASIC's own routines (`CHKCOM`, `FRMNUM`, `FRMEVL`, `GETADR`, `GETBYT`, `PTRGET`, `ERROR`, `LINPRT`), so they work only while BASIC is in memory.
+
+This is the table of ROM 0.1.0.

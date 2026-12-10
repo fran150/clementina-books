@@ -342,7 +342,8 @@ export const TABLES = [
   {file: 'kernel-abi.md', title: 'Kernel jump table', sources: ['kernel-abi.json'], render: s => {
     const abi = s['kernel-abi.json'];
     return [table(['Address', 'Entry', 'Description'], abi.entries.map(e => [code(e.hex), code(e.symbol), e.description])),
-      '', `The ${code('BAS_')} entries jump to BASIC's own routines (${abi.entries.filter(e => e.target).map(e => code(e.target)).join(', ')}), so they work only while BASIC is in memory.`].join('\n');
+      '', `The ${code('BAS_')} entries jump to BASIC's own routines (${abi.entries.filter(e => e.target).map(e => code(e.target)).join(', ')}), so they work only while BASIC is in memory.`,
+      ...(abi.romVersion ? ['', `This is the table of ROM ${abi.romVersion}.`] : [])].join('\n');
   }},
 
   {file: 'cpu-memory-map.md', title: 'CPU memory map', sources: ['cpu-memory-map.json'], render: s => {

@@ -60,13 +60,8 @@ sets MIA's `CHR_1BPP_MASK` for that bank.
 
 `chr` holds the 6,144 bytes exactly as MIA stores them. `authoring` holds
 what Studio and other editors need but the machine doesn't:
-
-- `tilePaletteBanks`: for each tile, the palette bank it was drawn against.
-  Placing the tile later defaults to that bank.
-- `compositions`: named rectangles of tiles (a 2×2 tree, a 4×4 house) to
-  pick as one stamp.
-
-Neither reaches the machine.
+`tilePaletteBanks`, for each tile the palette bank it was drawn against.
+Placing the tile later defaults to that bank. It never reaches the machine.
 
 Studio makes a tileset's tiles from **drawings**: pictures with frames, kept
 in `assets/drawings/`. A drawing is Studio's file, not one the build reads.
