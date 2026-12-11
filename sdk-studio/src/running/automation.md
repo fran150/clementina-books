@@ -60,7 +60,9 @@ part of the manifest; `clementina check` reads them.
 
 `clementina check` runs the program for `settleCycles`, looks for `beforeText`,
 types `input`, runs again, and looks for `afterText`. The text is read from
-the overlay, where BASIC prints.
+the overlay, where BASIC prints. `beforeText` is optional: leave it out when
+the first screen has no text, such as a title picture, and check memory before
+the input with `checks/code.json` instead.
 
 **`checks/code.json`** (assembly, or BASIC): bytes that should be in memory.
 

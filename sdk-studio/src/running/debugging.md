@@ -103,6 +103,11 @@ line about to run is yours. The effect is the same: the program stops
 before the line runs. The emulator checks the line itself, so the game keeps
 its speed until it reaches one of your lines.
 
+That step is at a different address in each ROM, so the debugger is made for
+one ROM version. When the emulator runs another, VS Code warns you, naming
+both versions, and BASIC breakpoints and steps may never stop. Update the
+emulator, or the SDK, as the warning says.
+
 ### In both
 
 A project with a BASIC program and assembly routines, like every project

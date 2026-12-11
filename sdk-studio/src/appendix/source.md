@@ -93,7 +93,7 @@ clementina --version
 ```
 
 ```text
-clementina 0.3.0-alpha.7 (dev build, commit 9071659, /Users/you/clementina/clementina-sdk)
+clementina 0.3.0-alpha.8 (dev build, commit 9071659, /Users/you/clementina/clementina-sdk)
 ```
 
 ```sh
@@ -105,7 +105,7 @@ clementina-automation dev (commit c8147de), ROM 0.1.0
 ```
 
 A released tool prints its version instead, such as `clementina
-0.3.0-alpha.7` or `clementina-automation v0.4.0-alpha.3 (commit abc1234), ROM 0.1.0`,
+0.3.0-alpha.8` or `clementina-automation v0.4.0-alpha.3 (commit abc1234), ROM 0.1.0`,
 and "with local changes" marks a dev build with uncommitted edits.
 `clementina doctor` prints the same line for itself and the path and version
 of every tool it finds.

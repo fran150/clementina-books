@@ -44,8 +44,9 @@ takes about a minute and a half to start.
 
 MIA's USB port is also a text console. Open it from your computer with a
 terminal program (see [The Clementina board](../setup/board.md#5-find-mia-and-connect));
-the speed setting doesn't matter. MIA prints `MIA ready, ROM 0.1.0. Type
-'help' for commands.`, with the version of the ROM it carries, and a `>`
+the speed setting doesn't matter. MIA prints a line such as `MIA
+v0.1.0-alpha.4 (commit 827ee10) ready, ROM 0.1.0. Type 'help' for commands.`,
+with its own version and the version of the ROM it carries, and a `>`
 prompt. Commands are lowercase.
 
 The commands a user needs:

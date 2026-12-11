@@ -142,6 +142,11 @@ a label alone, a constant, `.res`). Move it to a line with an instruction.
 **Clicking the margin of a `.s` file sets no breakpoint.** Turn on VS Code's
 `debug.allowBreakpointsEverywhere` setting.
 
+**A BASIC breakpoint never stops, and VS Code warned about the ROM.** The
+emulator runs another ROM than the one the debugger is made for. Update
+whichever is older: `clementina install emulator --force`, or a newer SDK
+([Debugging](../running/debugging.md#in-basic)).
+
 **The program waits for a key and the session can't give one.** The headless
 emulator has no window. Give the launch configuration a fixed `port` and
 send the key to the endpoint ([Debugging without a
